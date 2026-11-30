@@ -1,0 +1,347 @@
+# Generated file, do not edit.
+generated:
+  project_id: 5
+  tool_version: a3a1bcc2f33820dde4eaf12dac0510f30ff984ba
+  tool_uncommitted_changes: true
+  generated_on: 2026-12-02
+  data_dictionary:
+    repository: https://github.com/umg-minai/data-dictionary
+    branch: umg/insulin-regular-isophane-lispro
+    commit: 2171a6659e540b79fc7eba53e6ba4f2607991b2d
+    commit_date: '2026-11-19T12:25:43+01:00'
+files:
+  3MinuteDiagnosticInterviewForCAMDefinedDelirium3DCAM.cql:
+    concept_sets:
+    - concept_set_id: 1
+      version: 1.0.2
+    sha256: 57e071ca75eb698f89e476e3f666ddb6f7c07394f834be6876a1021653e7953c
+  4AsTestForDeliriumScreening.cql:
+    concept_sets:
+    - concept_set_id: 2
+      version: 1.1.3
+    sha256: c59884a240509c6728c6e3e205b4afd6f8ede180ceb43954d1d2a5235baff557
+  AcuteRespiratoryDistressSyndromeARDS.cql:
+    concept_sets:
+    - concept_set_id: 26
+      version: 1.1.0
+    sha256: 4fc263da80687f522316f74578c7e3bed54ee5e59ac5367587577effbb5cfe6e
+  AdvanceCarePlanAgreed.cql:
+    concept_sets:
+    - concept_set_id: 288
+      version: 1.1.0
+    sha256: 6ec39d64e614cdc48b82eba2e13181260dcdc54eb011cd9a16683a179e7f9b59
+  AnticoagulationDrugs.cql:
+    concept_sets:
+    - concept_set_id: 33
+      version: 1.0.1
+    - concept_set_id: 34
+      version: 1.0.1
+    - concept_set_id: 35
+      version: 1.0.1
+    - concept_set_id: 36
+      version: 1.0.1
+    - concept_set_id: 37
+      version: 1.0.1
+    - concept_set_id: 38
+      version: 1.0.1
+    - concept_set_id: 39
+      version: 1.0.1
+    - concept_set_id: 40
+      version: 1.0.1
+    - concept_set_id: 41
+      version: 1.0.1
+    - concept_set_id: 42
+      version: 1.0.1
+    - concept_set_id: 43
+      version: 1.0.1
+    - concept_set_id: 44
+      version: 1.0.1
+    - concept_set_id: 45
+      version: 1.0.1
+    - concept_set_id: 46
+      version: 1.0.1
+    - concept_set_id: 47
+      version: 1.0.1
+    - concept_set_id: 48
+      version: 1.0.1
+    - concept_set_id: 49
+      version: 1.0.2
+    - concept_set_id: 50
+      version: 1.0.1
+    - concept_set_id: 51
+      version: 1.0.1
+    - concept_set_id: 52
+      version: 1.0.1
+    - concept_set_id: 53
+      version: 1.0.1
+    - concept_set_id: 54
+      version: 1.0.1
+    - concept_set_id: 55
+      version: 1.0.1
+    - concept_set_id: 56
+      version: 1.0.1
+    - concept_set_id: 57
+      version: 1.0.1
+    - concept_set_id: 58
+      version: 1.0.1
+    - concept_set_id: 59
+      version: 1.0.1
+    - concept_set_id: 60
+      version: 1.0.1
+    - concept_set_id: 61
+      version: 1.0.1
+    - concept_set_id: 62
+      version: 1.0.1
+    - concept_set_id: 341
+      version: 1.0.1
+    sha256: 7980188ed0917434b223a4a2275ad036f3898454c2fed0d629ea19522e65e8e5
+  BehavioralPainScaleBPS.cql:
+    concept_sets:
+    - concept_set_id: 3
+      version: 1.0.2
+    sha256: 032134aa6434a36e6886ec08cb8732ecb68c3ca6d5f75f238c5c972833f25f65
+  BodyHeight.cql:
+    concept_sets:
+    - concept_set_id: 274
+      version: 1.2.0
+    sha256: fc6a8c3afffdb2fd1a258b73fd37060d7896e6f78856231f4e32674e4dd897e5
+  BodyWeight.cql:
+    concept_sets:
+    - concept_set_id: 275
+      version: 1.2.0
+    sha256: 9bfdb9d21273e7ac35d702794b280cf3f685c12fffa683120b738a5d7a015fab
+  CarbonDioxideProductionVCO2.cql:
+    concept_sets:
+    - concept_set_id: 311
+      version: 1.0.0
+    sha256: bbccbdd35910f83a6a8737444e41a31fb829c3db4c211abb6f3a3d8af3a28bff
+  CatheterInfection.cql:
+    concept_sets:
+    - concept_set_id: 31
+      version: 1.2.0
+    sha256: 01ca6d03a540dc61483781c962421264892156c90069028fa47a37985b49b701
+  CentralVenousCatheter.cql:
+    concept_sets:
+    - concept_set_id: 291
+      version: 1.2.0
+    sha256: b4f2faaf691ced9c87501ef7ac602b02d3c292070490a7fbfeb17e77006ed761
+  ConfusionAssessmentMethodForTheIntensiveCareUnitCAMICU.cql:
+    concept_sets:
+    - concept_set_id: 4
+      version: 1.0.2
+    sha256: 937c74de3d9117f1e517a924260e6b909c1531d874819eaea377d8c968c271be
+  ConsultationWithPatient.cql:
+    concept_sets:
+    - concept_set_id: 289
+      version: 1.2.0
+    sha256: 65417152b0ef217d2d6a0e8b74a22cdaed7bb1b9fd3b842309fa0e9ee21206f0
+  ContraindicationToEnteralFeeding.cql:
+    concept_sets:
+    - concept_set_id: 285
+      version: 1.1.0
+    sha256: d0f7c2dbea1e85a2670a4ad6bc12bb88428ceb309e3ff320b7e3f1a9e7c85f83
+  DeliriumDetectionScoreDDS.cql:
+    concept_sets:
+    - concept_set_id: 5
+      version: 1.0.2
+    sha256: d4b7acac8f3dd71c10191e884fb0b0442274b3670158de97097874c750ad7962
+  DeliriumObservationScreeningDOSScale.cql:
+    concept_sets:
+    - concept_set_id: 6
+      version: 1.0.2
+    sha256: b6b1a5fb16a310b67969922c5f9b617ede01df87f5ffb88ba93ba9b526c068a4
+  DeliriumRatingScaleRevised98DRSR98.cql:
+    concept_sets:
+    - concept_set_id: 7
+      version: 1.0.2
+    sha256: 963e9dacd8a12ddc53772e869c31970c33773f0f60ae84be87aff4b43feb2f7b
+  DrivingPressureDeltaP.cql:
+    concept_sets:
+    - concept_set_id: 386
+      version: 1.0.0
+    sha256: b4e5ac9840b3347e23550eafb501bd7f4c7eea5223f12a3893d5032906ef79cf
+  EndotrachealIntubation.cql:
+    concept_sets:
+    - concept_set_id: 305
+      version: 1.2.0
+    sha256: 47ba16659284b88b02ab9112f4b842f4cc8157085e79d5aa474829d996ab2e83
+  EndotrachealTube.cql:
+    concept_sets:
+    - concept_set_id: 299
+      version: 1.1.0
+    sha256: bc567cde23b94ff2816a15fba3892367b90e33b18de7492bc58c161413a9076d
+  EnergyIntakePer24Hours.cql:
+    concept_sets:
+    - concept_set_id: 286
+      version: 1.2.0
+    sha256: 0ad7a989b8ec73b09317da040fe4607809c215cf4dc2e456699bdbf90ec2c321
+  EnergyRequirementPer24Hours.cql:
+    concept_sets:
+    - concept_set_id: 287
+      version: 1.3.0
+    sha256: 869045c749d0e6a71db679711225679b11a72e70962368d7e8f74ceace3b0afb
+  EnteralFeeding.cql:
+    concept_sets:
+    - concept_set_id: 293
+      version: 1.2.0
+    sha256: 0c1a2d77745a321f8754f8f6c8a4b72481b76404f1b0af5dc1f056a7e92267bc
+  Extubation.cql:
+    concept_sets:
+    - concept_set_id: 303
+      version: 1.1.0
+    sha256: c59ecfd080f3a389d186074c9b2c35f2a9d9aa2c3c18612e49f9ca1fee64abd5
+  FractionOfInspiredOxygenFiO2.cql:
+    concept_sets:
+    - concept_set_id: 301
+      version: 1.1.1
+    sha256: d5dc1c8d6f9205270cdc8da40391daa6e365ab53a49af2869f4e3bd421d38eef
+  GlucoseInBlood.cql:
+    concept_sets:
+    - concept_set_id: 207
+      version: 1.1.0
+    sha256: 2c2b2cdfca9d6ab2c06adf9b475d36500e7ad82de3c9e1e8f9614126156ce2cd
+  HorowitzIndexPaO2FiO2.cql:
+    concept_sets:
+    - concept_set_id: 313
+      version: 1.0.1
+    sha256: f1c5f27c5a42e5ea0294f834a4e2c91c39ac30add47f91f3b38c271ade0ac314
+  IBWSexCoefficient.cql:
+    concept_sets: []
+    sha256: d0fa8c0c380210c77841118692fe5c0d00a5bca426a55d4630b09c0a20fe694d
+  IdealBodyWeight.cql:
+    concept_sets:
+    - concept_set_id: 284
+      version: 1.2.0
+    sha256: 045ce9eab3e2bc5d6ea6ee8ad3d9eb1b8cb9fa9cc086af5be3a413976c54dbe8
+  InspiratoryPressureSettingPinsp.cql:
+    concept_sets:
+    - concept_set_id: 314
+      version: 1.0.1
+    sha256: ac6e5c3c450415831137ae08b17aed6b30b0eaebb56b564568a4acfed7d3343f
+  InsulinDrugs.cql:
+    concept_sets:
+    - concept_set_id: 123
+      version: 1.1.0
+    - concept_set_id: 124
+      version: 1.0.1
+    - concept_set_id: 125
+      version: 1.0.1
+    - concept_set_id: 126
+      version: 1.0.1
+    - concept_set_id: 127
+      version: 1.0.1
+    - concept_set_id: 387
+      version: 1.0.0
+    - concept_set_id: 388
+      version: 1.0.0
+    - concept_set_id: 389
+      version: 1.0.0
+    sha256: 42e1176ec29e0fd86045cb3e07b23e62c9bee58ab0d74ce5b5b5feca5c548841
+  InsulinIngredients.cql:
+    concept_sets: []
+    sha256: c9f74784a75fbd3ce501fb15a9050a6da6bd479963921ce60448ca3c43f9b7f3
+  IntensiveCareDeliriumScreeningChecklistICDSC.cql:
+    concept_sets:
+    - concept_set_id: 9
+      version: 1.1.3
+    sha256: 42aac59a877771420ba886491ac53ab21ce184bd44e2a6d4d55ac0ba1c4fad54
+  IntensiveCareVisit.cql:
+    concept_sets: []
+    sha256: f03ce324c4a06ab1d18da4c92cbea5ca30601822a9517ae5976ba670cf9810f8
+  InvasiveMechanicalVentilation.cql:
+    concept_sets:
+    - concept_set_id: 306
+      version: 1.1.0
+    sha256: fdc77e8452cd344e9c61c6deee19d3eadf087a15d2d82cd05862399f14726008
+  Mobilization.cql:
+    concept_sets:
+    - concept_set_id: 294
+      version: 1.1.0
+    sha256: 09253f80030ff2e0784b9909cd5e8cd09d3a30e358f8f85e6fc70603306cf17a
+  NumericPainRatingScale.cql:
+    concept_sets:
+    - concept_set_id: 10
+      version: 1.1.3
+    sha256: 4f0476b8cf65bf75bd88d9faa0d6f46b92b9d0b2dd0898d45ebb3f3385a8eaaa
+  NursingDeliriumScreeningScaleNuDESC.cql:
+    concept_sets:
+    - concept_set_id: 11
+      version: 1.0.2
+    sha256: d7d29644b3326c570a10f1cf49ddde3f44369f4f60865b9b507e175239ef5a4e
+  OrderNotToMobilize.cql:
+    concept_sets:
+    - concept_set_id: 295
+      version: 1.0.0
+    sha256: d93f52cb7354cb696178dd586b6d008cc0c8b896cca73acaf219d6cc556e7807
+  OxygenPartialPressureInArterialBlood.cql:
+    concept_sets:
+    - concept_set_id: 152
+      version: 1.2.0
+    sha256: 8f4f0ee8dcc9ac707c8c4298d0f1f538c441b046813f82aef925c28f8608705f
+  PEEPConcept.cql:
+    concept_sets:
+    - concept_set_id: 318
+      version: 1.4.0
+    - concept_set_id: 385
+      version: 1.0.0
+    sha256: df7d901b0e83172a70871fb3630a49c6e141215ab0a50b4de3249b56c7cb0378
+  PeakInspiratoryPressurePIP.cql:
+    concept_sets:
+    - concept_set_id: 319
+      version: 1.0.1
+    sha256: 7d3463ac2ab12211811654b554a489e81be1af8041c925592bd68d7357026598
+  PhosphateInBlood.cql:
+    concept_sets:
+    - concept_set_id: 210
+      version: 1.1.0
+    sha256: e0e670335c7388d1b566154b62c9c0438d409dce83314dfe39bcb0b168818d78
+  PlateauPressurePplat.cql:
+    concept_sets:
+    - concept_set_id: 320
+      version: 1.2.1
+    sha256: cf07d8c8f4761610fb0a9a2279e1a316bda1ddc7f6692376eab3ad493bfd30e7
+  RamsaySedationScale.cql:
+    concept_sets:
+    - concept_set_id: 13
+      version: 1.2.0
+    sha256: 0ef7769831b7b157b019f70fc96848af13fd7c956f81a9c091b01b2f14f90721
+  RenalReplacementTherapyRRT.cql:
+    concept_sets:
+    - concept_set_id: 298
+      version: 1.1.0
+    sha256: 38a5d9dbd49c046e97d7346b9a269c7f6ab831a145b534861c43ca21444b563a
+  RichmondAgitationSedationScaleRASS.cql:
+    concept_sets:
+    - concept_set_id: 14
+      version: 1.1.3
+    sha256: 55fbee4e9c0ff26c8d3b55c10aa4f39bfeadc2ff974f1918577584131b271876
+  SurrogateDecisionMakerDocumented.cql:
+    concept_sets:
+    - concept_set_id: 290
+      version: 1.1.0
+    sha256: 3af46db1d50cf1aa58e56b02191977739d11cd8b47e65e1a2e314bfca3835d91
+  TidalVolumeVt.cql:
+    concept_sets:
+    - concept_set_id: 322
+      version: 1.1.1
+    sha256: 2b03e3b4b0b12c6435692e5551cdd6f767e9174cb93eac7b1372401a1a873f74
+  TrialOfSpontaneousBreathing.cql:
+    concept_sets:
+    - concept_set_id: 309
+      version: 1.0.0
+    sha256: 1198a2e9feb68c8fe8c611b633f0a982083c2f6124318c627a8ec4d1c68c3c17
+  VentilationMode.cql:
+    concept_sets:
+    - concept_set_id: 339
+      version: 1.2.0
+    sha256: 08f2abea3dc11ce5df7718dac53042b8d6b034d2337a0c1db50c0f34570c2c2d
+  VentilatorAssociatedPneumonia.cql:
+    concept_sets:
+    - concept_set_id: 32
+      version: 1.1.0
+    sha256: de15f7615d50b77cd5df0c0b3551dfce4355daf2e9e2f37306ca2de6167952f3
+  VisualAnalogPainScale.cql:
+    concept_sets:
+    - concept_set_id: 15
+      version: 1.1.3
+    sha256: 4224395627fa9f34974a458596456173b395afd1825d764ab3ca1c4b5fa062c8

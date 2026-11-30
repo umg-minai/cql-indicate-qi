@@ -158,7 +158,10 @@ define Result: elm."Overall Result"(Patient, "Visit Results")
 define "Debug Results":
   Flatten(
     (T."Visits with 24-hour Periods") visitWithPeriods
-      let mechanicalVentilationIntervals: "Mechanical Ventilation Intervals for Visit"(visitWithPeriods.visit)
+      let visitInterval:                  visitWithPeriods.visit,
+          ventilationProceduresForVisit: "Ventilation Procedures for Visit"(visitInterval),
+          intubatedPeriodsForVisit:      "Intubated Periods for Visit"(visitInterval),
+          mechanicalVentilationPeriods:  "Mechanical Ventilation Periods for Visit"(visitInterval)
         return all (visitWithPeriods.overlappingPeriods) period
                      let breathingTrialCount:            Count("Trial of Spontaneous Breathing Procedures" p
                                                                  where convert p to Interval<DateTime> overlaps period),
@@ -171,8 +174,12 @@ define "Debug Results":
                                                                        and duration in minutes of (convert p to Interval<DateTime>) >= 5),
                          breathingTrial:                 "Is Spontaneous Breathing Trial in Period"(period),
                          "ventilatedFor48Hours":         "Mechanically Ventilated for at least 48 Hours within"(
-                                                           mechanicalVentilationIntervals, period
-                                                         )
+                                                           mechanicalVentilationPeriods, period
+                                                         ),
+                         ventilationProcedures:          Exists((ventilationProceduresForVisit) i
+                                                                  where i overlaps period),
+                         intubated:                      Exists((intubatedPeriodsForVisit) i
+                                                                  where i overlaps period)
                            return all {
                                         period: period,
                                         values: {
@@ -181,7 +188,9 @@ define "Debug Results":
                                                   convert inadvertentExtubationCount    to Decimal,
                                                   convert periodWithoutVentilationCount to Decimal,
                                                   if breathingTrial         then 1.0 else 0.0,
-                                                  if "ventilatedFor48Hours" then 1.0 else 0.0
+                                                  if "ventilatedFor48Hours" then 1.0 else 0.0,
+                                                  if ventilationProcedures  then 1.0 else 0.0,
+                                                  if intubated              then 1.0 else 0.0
                                                 }
                                       }
   )

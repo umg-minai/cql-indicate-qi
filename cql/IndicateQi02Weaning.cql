@@ -98,11 +98,11 @@ define function "Mechanically Ventilated for at least 48 Hours within"(
     mechanicalVentilationPeriods List<Interval<DateTime>>,
     periodInterval               Interval<DateTime>
   ):
-  // We compute a non-null value for the 24-hour period if a
+  // We compute a true value for the 24-hour period if a
   // mechanical ventilation episode (ventilation + intubation tube) that
   // overlaps the 24-hour period has been ongoing for at least 48 hours
-  // at the start of the period.  A mechanical ventilation episode that
-  // has been going on for less time at the start of the 24-hour period
+  // at some point during the period.  A mechanical ventilation episode that
+  // has been going on for less time at the end of the 24-hour period
   // does not require any intervention so neither counting the 24-hour
   // period as a failure nor as a success makes sense.
   //
@@ -112,12 +112,17 @@ define function "Mechanically Ventilated for at least 48 Hours within"(
   // episode has been ongoing for at least 48 hours by checking whether
   // mechanical ventilation has been performed for at least 47 hours of
   // the 48 hours in question.
+  //
+  // We aggregate the ventilation time in seconds via "duration in seconds of"
+  // because "duration in hours of" rounds down to complete hours.  As a
+  // result, multiple short interruptions could remove multiple whole hours
+  // from the aggregated result.
   (1) _
-    let relevantPeriod: Interval[end of periodInterval - 48 hours,
-                                 end of periodInterval],
-        hoursInPeriod:  (mechanicalVentilationPeriods) i aggregate r starting 0:
-                          r + (duration in hours of (i intersect relevantPeriod))
-      return hoursInPeriod >= 47
+    let relevantPeriod:  Interval[start of periodInterval - 48 hours,
+                                  end of periodInterval],
+        secondsInPeriod: (mechanicalVentilationPeriods) i aggregate r starting 0:
+                           r + duration in seconds of (i intersect relevantPeriod)
+      return Quantity{value: secondsInPeriod, unit: 's'} >= 47 'h'
 
 define "Visit Results":
   (T."Visits with 24-hour Periods") visitWithPeriods

@@ -54,25 +54,29 @@ define "Periods without Ventilation":
 
 // Mechanical Ventilation and Spontaneous Breathing Trials
 
-define function "Mechanical Ventilation Intervals for Visit"(visitInterval Interval<DateTime>):
-  // A period of mechanical ventilation is characterized by the
-  // presence of an intubation tube and simultaneous ventilation.
-  collapse(
-    I.IntersectIntervals(
-      "Ventilation Procedures" p
-        let procedureInterval: convert p to Interval<DateTime>
-          where procedureInterval overlaps visitInterval
-          return all procedureInterval,
-      I.UnionIntervals(
-        IntubatedPeriods."Intubated Periods via Device Exposure" i
-          where i overlaps visitInterval
-          return all i,
-        IntubatedPeriods."Intubated Periods via Procedure" intubationPeriod
-          where intubationPeriod overlaps visitInterval
-          return all intubationPeriod
-      )
-    )
+define function "Ventilation Procedures for Visit"(visitInterval Interval<DateTime>):
+  "Ventilation Procedures" p
+    let procedureInterval: convert p to Interval<DateTime>
+      where procedureInterval overlaps visitInterval
+      return all procedureInterval
+
+define function "Intubated Periods for Visit"(visitInterval Interval<DateTime>):
+  I.UnionIntervals(
+    IntubatedPeriods."Intubated Periods via Device Exposure" i
+      where i overlaps visitInterval
+      return all i,
+    IntubatedPeriods."Intubated Periods via Procedure" intubationPeriod
+      where intubationPeriod overlaps visitInterval
+      return all intubationPeriod
   )
+
+define function "Mechanical Ventilation Periods for Visit"(visitInterval Interval<DateTime>):
+  // A period of mechanical ventilation is characterized by the presence of an
+  // intubation tube and simultaneous ventilation.
+  collapse(I.IntersectIntervals(
+             "Ventilation Procedures for Visit"(visitInterval),
+             "Intubated Periods for Visit"(visitInterval)
+           ))
 
 define function "Is Spontaneous Breathing Trial in Period"(period Interval<DateTime>):
      Exists("Trial of Spontaneous Breathing Procedures" p
@@ -91,8 +95,8 @@ define function "Is in Initial Population"(visitInterval Interval<DateTime>):
   AgeInYearsAt(start of visitInterval) >= 18
 
 define function "Mechanically Ventilated for at least 48 Hours within"(
-    mechanicalVentilationIntervals List<Interval<DateTime>>,
-    periodInterval                 Interval<DateTime>
+    mechanicalVentilationPeriods List<Interval<DateTime>>,
+    periodInterval               Interval<DateTime>
   ):
   // We compute a non-null value for the 24-hour period if a
   // mechanical ventilation episode (ventilation + intubation tube) that
@@ -111,23 +115,23 @@ define function "Mechanically Ventilated for at least 48 Hours within"(
   (1) _
     let relevantPeriod: Interval[end of periodInterval - 48 hours,
                                  end of periodInterval],
-        hoursInPeriod:  (mechanicalVentilationIntervals) i aggregate r starting 0:
+        hoursInPeriod:  (mechanicalVentilationPeriods) i aggregate r starting 0:
                           r + (duration in hours of (i intersect relevantPeriod))
       return hoursInPeriod >= 47
 
 define "Visit Results":
   (T."Visits with 24-hour Periods") visitWithPeriods
-    let visitInterval:                  visitWithPeriods.visit,
-        inInitialPopulationForVisit:    "Is in Initial Population"(visitInterval),
-        mechanicalVentilationIntervals: "Mechanical Ventilation Intervals for Visit"(
-                                          visitInterval
-                                        )
+    let visitInterval:                visitWithPeriods.visit,
+        inInitialPopulationForVisit:  "Is in Initial Population"(visitInterval),
+        mechanicalVentilationPeriods: "Mechanical Ventilation Periods for Visit"(
+                                        visitInterval
+                                      )
       return all (visitWithPeriods.fullyContainedPeriods) period
                    return all elm."Period Result"(
                      period,
                          inInitialPopulationForVisit
                      and "Mechanically Ventilated for at least 48 Hours within"(
-                           mechanicalVentilationIntervals, period
+                           mechanicalVentilationPeriods, period
                          ),
                      if "Is Spontaneous Breathing Trial in Period"(period) then
                        1

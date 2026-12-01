@@ -17,20 +17,19 @@ include TimePeriods called T
 include IndicateQiUtilities called U
 include IndicateQiElements called elm
 
-include MobilizationProcedures
-
-code "Order to not Mobilise": '2100000008' from elm.OMOPSV
+include Mobilization
+include OrderNotToMobilize
 
 context Patient
 
 define "Mobilisation Procedures":
-  [ProcedureOccurrence: MobilizationProcedures."Mobilization Procedures"] p
+  [ProcedureOccurrence: Mobilization."Mobilization"] p
     where U.CheckDateTimeInterval(p)
     return all p
     sort by procedureDatetime asc
 
 define "Order to not Mobilise Observations":
-  [Observation: "Order to not Mobilise"] o
+  [Observation: OrderNotToMobilize."Order not to mobilize"] o
     return all o
     sort by observationDatetime asc
 

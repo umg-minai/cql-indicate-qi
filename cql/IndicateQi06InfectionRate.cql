@@ -15,68 +15,33 @@ include TimePeriods called T
 include IndicateQiElements called elm
 include IndicateQiUtilities called U
 
-// Terminology
-
-// Central Venous Catheter Device
-
-code "Central Venous Catheter Device": '4179206' from elm."OMOPSV Hierarchy"
-
-// CVT Infection
-
-code "CRBSI, general":                                                     '42537216' from elm.OMOPSV
-code "Infection of Intravenous Catheter":                                  '4149606'  from elm.OMOPSV
-code "Infection of Hemodialyses Catheter":                                 '764921'   from elm.OMOPSV
-code "Infection associated with totally implantable venous access device": '43021261' from elm.OMOPSV
-code "Infection of central venous catheter exit site":                     '4326841'  from elm.OMOPSV
-code "Infection of hemodialysis temporary catheter":                       '764924'   from elm.OMOPSV
-code "CLABSI - central line associated bloodstream infection":             '42537043' from elm.OMOPSV
-code "Candidemia associated with intravascular line":                      '4201197'  from elm.OMOPSV
-code "Infection of bloodstream associated with hemodialysis catheter":     '42537495' from elm.OMOPSV
-code "Infection of bloodstream associated with temporary hemodialysis catheter": '42537540' from elm.OMOPSV
-code "Infection of bloodstream associated with tunneled hemodialysis catheter":  '42537497' from elm.OMOPSV
-
-concept "Catheter-related Bloodstream Infection": {
-  "CRBSI, general",
-  "Infection of Intravenous Catheter",
-  "Infection of Hemodialyses Catheter",
-  "Infection associated with totally implantable venous access device",
-  "Infection of central venous catheter exit site",
-  "Infection of hemodialysis temporary catheter",
-  "CLABSI - central line associated bloodstream infection",
-  "Candidemia associated with intravascular line",
-  "Infection of bloodstream associated with hemodialysis catheter",
-  "Infection of bloodstream associated with temporary hemodialysis catheter",
-  "Infection of bloodstream associated with tunneled hemodialysis catheter"
-}
-
-// Ventilation: Procedure, Infection (Pneumonia)
-
-code "Invasive Ventilation": '37158404' from elm.OMOPSV
-
-code "Ventilator associated Pneumonia": '259992' from elm.OMOPSV
+include CentralVenousCatheter
+include CatheterInfection
+include InvasiveMechanicalVentilation
+include VentilatorAssociatedPneumonia
 
 context Patient
 
 define "CVC Device Exposures":
-  [DeviceExposure: "Central Venous Catheter Device"] d
+  [DeviceExposure: CentralVenousCatheter."Central venous catheter"] d
     where U.CheckDateTimeInterval(d)
     return all d
     sort by deviceExposureStartDatetime
 
 define "Catheter-related Bloodstream Infection Conditions":
-  [ConditionOccurrence: "Catheter-related Bloodstream Infection"] c
+  [ConditionOccurrence: CatheterInfection."Catheter infection"] c
     where U.CheckDateTimeInterval(c)
     return all c
     sort by conditionStartDatetime
 
 define "Ventilation Procedures":
-  [ProcedureOccurrence: "Invasive Ventilation"] p
+  [ProcedureOccurrence: InvasiveMechanicalVentilation."Invasive mechanical ventilation"] p
     where U.CheckDateTimeInterval(p)
     return all p
     sort by procedureDatetime
 
 define "Ventilator associated Pneumonia Conditions":
-  [ConditionOccurrence: "Ventilator associated Pneumonia"] c
+  [ConditionOccurrence: VentilatorAssociatedPneumonia."Ventilator-associated pneumonia"] c
     where U.CheckDateTimeInterval(c)
     return all c
     sort by conditionStartDatetime

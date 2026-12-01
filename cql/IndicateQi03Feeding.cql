@@ -20,68 +20,25 @@ include TimePeriods called T
 include IndicateQiElements called elm
 include IndicateQiUtilities called U
 
+// TODO: should we also use EnergyRequirement?
+include "EnergyRequirementPer24Hours"
+include ContraindicationToEnteralFeeding
+// TODO: should we also use EnergyIntake?
+include "EnergyIntakePer24Hours"
+include "CarbonDioxideProductionVCO2"
+include RenalReplacementTherapyRRT
+include PhosphateInBlood
+
 include InsulinDrugs
 include InsulinIngredients
 include InsulinStrength
-
-// Unit should be cal/d but could be reported as just cal in some
-// cases.  The function "Maybe Rewrite Calorie Unit" unifies both cases
-// to cal/d.
-code "Estimated required quantity of energy in 24 hours": '604877' from elm.OMOPSV // observation
-
-code "Contraindication to Enteral Feeding": '2100000009' from elm.OMOPSV // observation
-
-// Unit should be cal/d but could be reported as just cal in some
-// cases.  The function "Maybe Rewrite Calorie Unit" unifies both cases
-// to cal/d.
-code "Calorie Intake Total 24 Hour": '3026267' from elm.OMOPSV // measurement
-
-code "CO2 Production Rate": '21490580' from elm.OMOPSV // measurement
-
-code "Continuous Renal Replacement Therapy": '37018292' from elm."OMOPSV Hierarchy"
-
-code "Hemodialysis":                                              '4120120'  from elm.OMOPSV
-code "Hemofiltration":                                            '4050864'  from elm.OMOPSV
-code "Hemodiafiltration":                                         '4049845'  from elm.OMOPSV
-code "Intermittent Hemodialysis":                                 '4051326'  from elm.OMOPSV
-code "Intermittent Hemodialysis with Continuous Ultrafiltration": '4050862'  from elm.OMOPSV
-code "Intermittent Hemodialysis with Sequential Ultrafiltration": '4051327'  from elm.OMOPSV
-code "Intermittent Hemofiltration":                               '4050865'  from elm.OMOPSV
-code "Intermittent Hemodiafiltration":                            '4052538'  from elm.OMOPSV
-code "Sustained Low-efficiency Dialysis":                         '44783963' from elm.OMOPSV
-code "Prolonged Intermittent Renal Replacement Therapy":          '619390'   from elm.OMOPSV
-
-concept "Other Renal Replacement Therapy": {
-  "Hemodialysis",
-  "Hemofiltration",
-  "Hemodiafiltration",
-  "Intermittent Hemodialysis",
-  "Intermittent Hemodialysis with Continuous Ultrafiltration",
-  "Intermittent Hemodialysis with Sequential Ultrafiltration",
-  "Intermittent Hemofiltration",
-  "Intermittent Hemodiafiltration",
-  "Sustained Low-efficiency Dialysis",
-  "Prolonged Intermittent Renal Replacement Therapy"
-}
-
-code "Phosphate in Serum or Plasma (Moles/volume)": '3003458' from elm.OMOPSV
-code "Phosphate in Serum or Plasma (Mass/volume)":  '3011904' from elm.OMOPSV
-code "Phosphate in Blood (Moles/volume)":           '3018913' from elm.OMOPSV
-code "Phosphate in Blood (Mass/volume)":            '3024232' from elm.OMOPSV
-
-concept "Phosphate Measurement": {
-  "Phosphate in Serum or Plasma (Moles/volume)",
-  "Phosphate in Serum or Plasma (Mass/volume)",
-  "Phosphate in Blood (Moles/volume)",
-  "Phosphate in Blood (Mass/volume)"
-}
 
 context Patient
 
 // Measurements and Procedures
 
 define "Phosphate Measurements":
-  [Measurement: "Phosphate Measurement"] m
+  [Measurement: PhosphateInBlood."Phosphate in blood"] m
     return all m
     sort by measurementDatetime desc
 
@@ -94,15 +51,18 @@ define "Insulin Exposures":
            return all d)
 
 define "Energy Requirement Observations":
-  [Observation: "Estimated required quantity of energy in 24 hours"] o
+  // Unit should be cal/d but could be reported as just cal in some
+  // cases.  The function "Maybe Rewrite Calorie Unit" unifies both cases
+  // to cal/d.
+  [Observation: "EnergyRequirementPer24Hours"."Energy requirement per 24 hours"] o
     return all o
     sort by observationDatetime desc
 
 define "Contraindication to Enteral Feeding Observations":
-  [Observation: "Contraindication to Enteral Feeding"]
+  [Observation: ContraindicationToEnteralFeeding."Contraindication to enteral feeding"]
 
 define "CO2 Production Rate Measurements":
-  [Measurement: "CO2 Production Rate"] m
+  [Measurement: "CarbonDioxideProductionVCO2"."Carbon dioxide production (VCO2)"] m
     // AumcDB generates measurement rows with the "CO2 Production Rate"
     // concept from two different outputs of the (I assume) "IntelliBridge
     // Device Driver ED225" machine. The following is from the manual
@@ -114,21 +74,19 @@ define "CO2 Production Rate Measurements":
     //
     // Since only the "minute production" variable is usable for this
     // quality indicator, we filter based on the unit. Filtering like that
-    // avoid encoding special knowledge regarding AumcDB or the device.
+    // avoids encoding special knowledge regarding AumcDB or the device.
     where (convert m to 'mL/min') is not null
 
 define "Calorie Intake Measurements":
-  [Measurement: "Calorie Intake Total 24 Hour"]
+  // Unit should be cal/d but could be reported as just cal in some
+  // cases.  The function "Maybe Rewrite Calorie Unit" unifies both cases
+  // to cal/d.
+  [Measurement: "EnergyIntakePer24Hours"."Energy intake per 24 hours"]
 
 define "Renal Replacement Therapy Procedures":
-  Flatten({
-    ([ProcedureOccurrence: "Continuous Renal Replacement Therapy"] p
-       where U.CheckDateTimeInterval(p)
-       return all p),
-    ([ProcedureOccurrence: "Other Renal Replacement Therapy"] p
-       where U.CheckDateTimeInterval(p)
-       return all p)
-  })
+  [ProcedureOccurrence: "RenalReplacementTherapyRRT"."Renal replacement therapy (RRT)"] p
+    where U.CheckDateTimeInterval(p)
+    return all p
 
 define function "Last Phosphate Measurement in Period"(period Interval<DateTime>):
   (1) _

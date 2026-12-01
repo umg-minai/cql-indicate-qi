@@ -14,51 +14,50 @@ library "IndicateQi07PainSedationDelir" version '1.0.0'
 using OMOP version 'v5.4'
 
 include OMOPHelpers
+
 include IndicateQiElements called elm
 include TimePeriods called T
 
+include BehavioralPainScaleBPS
+include NumericPainRatingScale
+include VisualAnalogPainScale
+include RichmondAgitationSedationScaleRASS
+include RamsaySedationScale
+include "3MinuteDiagnosticInterviewForCAMDefinedDelirium3DCAM"
+include "4AsTestForDeliriumScreening"
+include ConfusionAssessmentMethodForTheIntensiveCareUnitCAMICU
+include DeliriumDetectionScoreDDS
+include DeliriumObservationScreeningDOSScale
+include "DeliriumRatingScaleRevised98DRSR98"
+include IntensiveCareDeliriumScreeningChecklistICDSC
+include NursingDeliriumScreeningScaleNuDESC
+
 // Pain Assessment
 
-code "Behavioral Pain Scale (Measurement)":     '2100000007' from elm.OMOPSV
-code "Numeric Pain Rating Scale (Measurement)": '37151627'   from elm.OMOPSV
-code "Visual Analog Pain Scale (Measurement)":  '4165600'    from elm.OMOPSV
-
 concept "Pain Assessment Measurement": {
-  "Behavioral Pain Scale (Measurement)",
-  "Numeric Pain Rating Scale (Measurement)",
-  "Visual Analog Pain Scale (Measurement)"
+  BehavioralPainScaleBPS."Behavioral Pain Scale (BPS) (INDICATE)",
+  NumericPainRatingScale."Numeric Pain Rating Scale (SNOMED)",
+  VisualAnalogPainScale."Visual analog pain scale (SNOMED)"
 }
 
 // Sedation Assessment
 
-code "Richmond Agitation Sedation Scale (Measurement)": '1447532'  from elm.OMOPSV
-code "Ramsay Sedation Scale (Measurement)":             '4105091'  from elm.OMOPSV
-
 concept "Sedation Assessment Measurement": {
-  "Richmond Agitation Sedation Scale (Measurement)",
-  "Ramsay Sedation Scale (Measurement)"
+  RichmondAgitationSedationScaleRASS."Richmond Agitation Sedation Scale (SNOMED)",
+  RamsaySedationScale."Ramsay sedation scale (SNOMED)"
 }
 
 // Delirium Assessment
 
-code "3-minute Diagnostic Interview for CAM-defined Delirium (3D-CAM)":   '2100000000' from elm.OMOPSV
-code "4AT - 4 A's Test":                                                  '3662219'    from elm.OMOPSV
-code "Confusion Assessment Method for the Intensive Care Unit (CAM-ICU)": '2100000001' from elm.OMOPSV
-code "Delirium Detection Score (DDS)":                                    '2100000002' from elm.OMOPSV
-code "Delirium Observation Screening (DOS) scale":                        '2100000004' from elm.OMOPSV
-code "Delirium Rating Scale-revised-98 (DRS-R-98)":                       '2100000006' from elm.OMOPSV
-code "Intensive Care Delirium Screening Checklist (ICDSC)":               '1447893'    from elm.OMOPSV
-code "Nursing Delirium Screening Scale (Nu-DESC)":                        '2100000005' from elm.OMOPSV
-
 concept "Delirium Assessment Measurement": {
-  "3-minute Diagnostic Interview for CAM-defined Delirium (3D-CAM)",
-  "4AT - 4 A's Test",
-  "Confusion Assessment Method for the Intensive Care Unit (CAM-ICU)",
-  "Delirium Detection Score (DDS)",
-  "Delirium Observation Screening (DOS) scale",
-  "Delirium Rating Scale-revised-98 (DRS-R-98)",
-  "Intensive Care Delirium Screening Checklist (ICDSC)",
-  "Nursing Delirium Screening Scale (Nu-DESC)"
+  "3MinuteDiagnosticInterviewForCAMDefinedDelirium3DCAM"."3-minute Diagnostic Interview for CAM-defined Delirium (3D-CAM) (INDICATE)",
+  "4AsTestForDeliriumScreening"."4AT - 4 A's Test (SNOMED)",
+  ConfusionAssessmentMethodForTheIntensiveCareUnitCAMICU."Confusion Assessment Method for the Intensive Care Unit (CAM-ICU) (INDICATE)",
+  DeliriumDetectionScoreDDS."Delirium Detection Score (DDS) (INDICATE)",
+  DeliriumObservationScreeningDOSScale."Delirium Observation Screening (DOS) scale (INDICATE)",
+  "DeliriumRatingScaleRevised98DRSR98"."Delirium Rating Scale-revised-98 (DRS-R-98) (INDICATE)",
+  IntensiveCareDeliriumScreeningChecklistICDSC."Intensive Care Delirium Screening Checklist (SNOMED)",
+  NursingDeliriumScreeningScaleNuDESC."Nursing Delirium Screening Scale (Nu-DESC) (INDICATE)"
 }
 
 context Patient

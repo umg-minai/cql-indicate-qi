@@ -17,26 +17,19 @@ include TimePeriods called T
 include IndicateQiUtilities called U
 include IndicateQiElements called elm
 
+include InvasiveMechanicalVentilation
+include TrialOfSpontaneousBreathing
+include Extubation
+
 include IntubatedPeriods
 
-code "Invasive Ventilation Procedure": '37158404' from elm.OMOPSV
-
-concept "Ventilation Procedure": {
-  "Invasive Ventilation Procedure"
-}
-
-code "Trial of Spontaneous Breathing Procedure": '4308797' from elm.OMOPSV
-
-concept "Trial of Spontaneous Breathing": {
-  "Trial of Spontaneous Breathing Procedure"
-}
-
+// TODO: cannot convert yet
 code "Inadvertent Extubation Event": '4231838' from elm.OMOPSV
 
 context Patient
 
 define "Ventilation Procedures":
-  [ProcedureOccurrence: "Ventilation Procedure"] p
+  [ProcedureOccurrence: InvasiveMechanicalVentilation."Invasive mechanical ventilation"] p
     let i: U.EnsureDateTimeInterval(p)
       where i is not null and i overlaps elm."Review Period"
       return all p
@@ -45,14 +38,14 @@ define "Ventilation Periods":
   "Ventilation Procedures" p return all convert p to Interval<DateTime>
 
 define "Trial of Spontaneous Breathing Procedures":
-  [ProcedureOccurrence: "Trial of Spontaneous Breathing"] p
+  [ProcedureOccurrence: TrialOfSpontaneousBreathing."Trial of spontaneous breathing"] p
     let i: U.EnsureDateTimeInterval(p)
       where i is not null and i overlaps elm."Review Period"
       return all p
       sort by procedureDatetime
 
 define "Inadvertent Extubation Events":
-  [Observation: "Inadvertent Extubation Event"] o
+  [Observation: Extubation."Extubation (Observation)"] o
     where o during elm."Review Period"
     return all o
     sort by observationDatetime

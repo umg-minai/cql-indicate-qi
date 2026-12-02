@@ -7,15 +7,16 @@ include OMOPHelpers
 include IndicateQiUtilities called U
 include IndicateQiElements called E
 
-include IntubationProcedures
-include ExtubationProcedures
+include EndotrachealTube
+include EndotrachealIntubation
+include Extubation
 
 context Patient
 
 // Intubated via device exposure
 
 define "Intubation Tube Exposures":
-  [DeviceExposure: E."Intubation Tube"] e
+  [DeviceExposure: EndotrachealTube."Endotracheal tube"] e
     where U.CheckDateTimeInterval(e)
     return all e
     sort by deviceExposureStartDatetime
@@ -27,12 +28,12 @@ define "Intubated Periods via Device Exposure":
 // Intubated via procedure
 
 define "Intubation Procedures":
-  [ProcedureOccurrence: IntubationProcedures."Intubation Procedure"] p
+  [ProcedureOccurrence: EndotrachealIntubation."Endotracheal intubation"] p
     where U.CheckDateTimeInterval(p)
     sort by procedureDatetime
 
 define "Extubation Procedures":
-  [ProcedureOccurrence: ExtubationProcedures."Extubation Procedure"] p
+  [ProcedureOccurrence: Extubation."Extubation (Procedure)"] p
     where U.CheckDateTimeInterval(p)
     sort by procedureDatetime
 

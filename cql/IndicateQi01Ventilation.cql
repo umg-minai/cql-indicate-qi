@@ -450,7 +450,7 @@ define "Debug Results":
     (T."Visits with 24-hour Periods") visitWithPeriods
       let visitInterval:               visitWithPeriods.visit,
           inInitialPopulationForVisit: "Is in Initial Population"(visitInterval),
-          measurementsInVisit:         ("PEEP Measurements") m
+          measurementsInVisit:         ("PEEP Data") m
                                          where m in visitInterval
                                          return all m
         return all (visitWithPeriods.overlappingPeriods) p

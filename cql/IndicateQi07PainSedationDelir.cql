@@ -14,14 +14,17 @@ library "IndicateQi07PainSedationDelir" version '1.0.0'
 using OMOP version 'v5.4'
 
 include OMOPHelpers
-include IndicateQiElements called elm
+
+include IndicateQiBase     called B
+include IndicateQiElements called E
+
 include TimePeriods called T
 
 // Pain Assessment
 
-code "Behavioral Pain Scale (Measurement)":     '2100000007' from elm.OMOPSV
-code "Numeric Pain Rating Scale (Measurement)": '37151627'   from elm.OMOPSV
-code "Visual Analog Pain Scale (Measurement)":  '4165600'    from elm.OMOPSV
+code "Behavioral Pain Scale (Measurement)":     '2100000007' from B.OMOPSV
+code "Numeric Pain Rating Scale (Measurement)": '37151627'   from B.OMOPSV
+code "Visual Analog Pain Scale (Measurement)":  '4165600'    from B.OMOPSV
 
 concept "Pain Assessment Measurement": {
   "Behavioral Pain Scale (Measurement)",
@@ -31,8 +34,8 @@ concept "Pain Assessment Measurement": {
 
 // Sedation Assessment
 
-code "Richmond Agitation Sedation Scale (Measurement)": '1447532'  from elm.OMOPSV
-code "Ramsay Sedation Scale (Measurement)":             '4105091'  from elm.OMOPSV
+code "Richmond Agitation Sedation Scale (Measurement)": '1447532'  from B.OMOPSV
+code "Ramsay Sedation Scale (Measurement)":             '4105091'  from B.OMOPSV
 
 concept "Sedation Assessment Measurement": {
   "Richmond Agitation Sedation Scale (Measurement)",
@@ -41,14 +44,14 @@ concept "Sedation Assessment Measurement": {
 
 // Delirium Assessment
 
-code "3-minute Diagnostic Interview for CAM-defined Delirium (3D-CAM)":   '2100000000' from elm.OMOPSV
-code "4AT - 4 A's Test":                                                  '3662219'    from elm.OMOPSV
-code "Confusion Assessment Method for the Intensive Care Unit (CAM-ICU)": '2100000001' from elm.OMOPSV
-code "Delirium Detection Score (DDS)":                                    '2100000002' from elm.OMOPSV
-code "Delirium Observation Screening (DOS) scale":                        '2100000004' from elm.OMOPSV
-code "Delirium Rating Scale-revised-98 (DRS-R-98)":                       '2100000006' from elm.OMOPSV
-code "Intensive Care Delirium Screening Checklist (ICDSC)":               '1447893'    from elm.OMOPSV
-code "Nursing Delirium Screening Scale (Nu-DESC)":                        '2100000005' from elm.OMOPSV
+code "3-minute Diagnostic Interview for CAM-defined Delirium (3D-CAM)":   '2100000000' from B.OMOPSV
+code "4AT - 4 A's Test":                                                  '3662219'    from B.OMOPSV
+code "Confusion Assessment Method for the Intensive Care Unit (CAM-ICU)": '2100000001' from B.OMOPSV
+code "Delirium Detection Score (DDS)":                                    '2100000002' from B.OMOPSV
+code "Delirium Observation Screening (DOS) scale":                        '2100000004' from B.OMOPSV
+code "Delirium Rating Scale-revised-98 (DRS-R-98)":                       '2100000006' from B.OMOPSV
+code "Intensive Care Delirium Screening Checklist (ICDSC)":               '1447893'    from B.OMOPSV
+code "Nursing Delirium Screening Scale (Nu-DESC)":                        '2100000005' from B.OMOPSV
 
 concept "Delirium Assessment Measurement": {
   "3-minute Diagnostic Interview for CAM-defined Delirium (3D-CAM)",
@@ -94,7 +97,7 @@ define function "Measurements during Shift with Neighbors"(
     measurements List<Measurement>,
     shift        Interval<DateTime>
   ):
-  (elm."Measurements with Neighbors"(measurements)) m
+  (E."Measurements with Neighbors"(measurements)) m
     where (convert m.current to DateTime) during shift
     return all m
 
@@ -167,7 +170,7 @@ define "Visit Results":
                    // exclusion.  Otherwise, the quotient evaluates to a
                    // conformance value that is one of the ratios
                    // 0/3, 1/3, ..., 3/3, 0/6, 1/6, ..., 6/6, 0/9, ..., 9/9.
-                   return all elm."Period Result"(
+                   return all E."Period Result"(
                      period,
                      inInitialPopulationForVisit,
                      (shiftsWithCounts) s aggregate r starting 0:
@@ -178,4 +181,4 @@ define "Visit Results":
                      3 * Count((shifts) s where s during period)
                    )
 
-define Result: elm."Overall Result"(Patient, "Visit Results")
+define Result: E."Overall Result"(Patient, "Visit Results")

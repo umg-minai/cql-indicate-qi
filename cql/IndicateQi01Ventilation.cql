@@ -17,38 +17,39 @@ using OMOP version 'v5.4'
 
 include OMOPHelpers
 
+include IndicateQiBase      called B
+include IndicateQiUtilities called U
+include IndicateQiElements  called E
+
 include Intervals called I
 include TimePeriods called T
-
-include IndicateQiUtilities called U
-include IndicateQiElements called elm
 
 include TidalVolumeMeasurements
 include IntubatedPeriods
 
-code "Invasive Ventilation Procedure": '37158404' from elm.OMOPSV
+code "Invasive Ventilation Procedure": '37158404' from B.OMOPSV
 
-code "ARDS Condition": '4195694' from elm.OMOPSV // ICD10 based code: '45552897'
+code "ARDS Condition": '4195694' from B.OMOPSV // ICD10 based code: '45552897'
 
-code "Horowitz index in Arterial blood":                                         '3029943' from elm.OMOPSV
-code "Horowitz index adjusted to patients actual temperature in Arterial blood": '3029268' from elm.OMOPSV
+code "Horowitz index in Arterial blood":                                         '3029943' from B.OMOPSV
+code "Horowitz index adjusted to patients actual temperature in Arterial blood": '3029268' from B.OMOPSV
 concept "PaO2/FiO2 (Horowitz index) Measurement": {
   "Horowitz index in Arterial blood",
   "Horowitz index adjusted to patients actual temperature in Arterial blood"
 }
 
-code "PaO2 Default Measurement":              '3027801' from elm.OMOPSV
-code "PaO2 Temperature Adjusted Measurement": '3022803' from elm.OMOPSV
+code "PaO2 Default Measurement":              '3027801' from B.OMOPSV
+code "PaO2 Temperature Adjusted Measurement": '3022803' from B.OMOPSV
 
 concept "PaO2 Measurement": {
   "PaO2 Default Measurement",
   "PaO2 Temperature Adjusted Measurement"
 }
 
-code "Inspired oxygen concentration":                                         '4353936' from elm.OMOPSV
-code "Oxygen/Inspired gas Respiratory system --on ventilator":                '3026238' from elm.OMOPSV
-code "Oxygen/Inspired gas Respiratory system by O2 Analyzer --on ventilator": '3025408' from elm.OMOPSV
-code "Oxygen/Total gas setting [Volume Fraction] Ventilator":                 '3024882' from elm.OMOPSV
+code "Inspired oxygen concentration":                                         '4353936' from B.OMOPSV
+code "Oxygen/Inspired gas Respiratory system --on ventilator":                '3026238' from B.OMOPSV
+code "Oxygen/Inspired gas Respiratory system by O2 Analyzer --on ventilator": '3025408' from B.OMOPSV
+code "Oxygen/Total gas setting [Volume Fraction] Ventilator":                 '3024882' from B.OMOPSV
 
 concept "FiO2 Measurement": {
   "Inspired oxygen concentration",
@@ -57,10 +58,10 @@ concept "FiO2 Measurement": {
   "Oxygen/Total gas setting [Volume Fraction] Ventilator"
 }
 
-code "Total PEEP Respiratory system":                       '42527140' from elm.OMOPSV // LOINC   measurement
-code "Positive end expiratory pressure setting Ventilator": '3022875'  from elm.OMOPSV // LOINC   measurement
-code "Positive end expiratory pressure setting":            '4216746'  from elm.OMOPSV // SNOMED  observation
-code "Positive end expiratory pressure":                    '4353713'  from elm.OMOPSV // SNOMED  observation
+code "Total PEEP Respiratory system":                       '42527140' from B.OMOPSV // LOINC   measurement
+code "Positive end expiratory pressure setting Ventilator": '3022875'  from B.OMOPSV // LOINC   measurement
+code "Positive end expiratory pressure setting":            '4216746'  from B.OMOPSV // SNOMED  observation
+code "Positive end expiratory pressure":                    '4353713'  from B.OMOPSV // SNOMED  observation
 
 concept "PEEP Measurement": {
   "Total PEEP Respiratory system",
@@ -72,12 +73,12 @@ concept "PEEP Observation": {
   "Positive end expiratory pressure"
 }
 
-code "Airway plateau pressure":                                                             '44782825' from elm.OMOPSV
-code "Airway pressure --at zero inspiratory flow on ventilator":                            '3006369' from elm.OMOPSV
-code "Airway pressure by Airway pressure monitor --at zero inspiratory flow on ventilator": '3012810' from elm.OMOPSV
-code "Dynamic plateau pressure":                                                            '21490565' from elm.OMOPSV
-code "Pressure.plateau Respiratory system airway":                                          '36304439' from elm.OMOPSV
-code "Pressure.plateau Respiratory system airway --on ventilator":                          '36303946' from elm.OMOPSV
+code "Airway plateau pressure":                                                             '44782825' from B.OMOPSV
+code "Airway pressure --at zero inspiratory flow on ventilator":                            '3006369' from B.OMOPSV
+code "Airway pressure by Airway pressure monitor --at zero inspiratory flow on ventilator": '3012810' from B.OMOPSV
+code "Dynamic plateau pressure":                                                            '21490565' from B.OMOPSV
+code "Pressure.plateau Respiratory system airway":                                          '36304439' from B.OMOPSV
+code "Pressure.plateau Respiratory system airway --on ventilator":                          '36303946' from B.OMOPSV
 
 concept "Plateau Pressure Measurement": {
   "Airway plateau pressure",
@@ -427,7 +428,7 @@ define function "Is Conforming Tidal Volume"(tidalVolume Measurement):
         tidalVolumeTime:      convert tidalVolume to DateTime,
         // The function returns the ideal body weight expressed in a unit of
         // mass that is either kg itself or convertible to kg.
-        idealBodyWeight:      elm."Ideal Body Weight Measured or Computed Before"(
+        idealBodyWeight:      E."Ideal Body Weight Measured or Computed Before"(
                                 tidalVolumeTime
                               ),
         idealBodyWeightValue: (convert idealBodyWeight to 'kg').value
@@ -509,9 +510,9 @@ define "Visit Results":
                                                return all m,
                        numerator:            Count(goodMeasurements),
                        denominator:          Count(measurementsInPeriod)
-                     return all elm."Period Result"(period,
-                                                    inInitialPopulationForVisit,
-                                                    numerator,
-                                                    denominator)
+                     return all E."Period Result"(period,
+                                                  inInitialPopulationForVisit,
+                                                  numerator,
+                                                  denominator)
 
-define Result: elm."Overall Result"(Patient, "Visit Results")
+define Result: E."Overall Result"(Patient, "Visit Results")

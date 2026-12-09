@@ -8,7 +8,7 @@
 
 library "EndotrachealTube"
 
-include IndicateQiElements called E
+include IndicateQiBase called B
 
 code "Endotracheal tube": '4097216' from E."OMOPSV Hierarchy"
 

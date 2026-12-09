@@ -12,33 +12,35 @@ using OMOP version 'v5.4'
 
 include OMOPHelpers
 
-include Intervals called I
-include TimePeriods called T
+include IndicateQiBase      called B
 include IndicateQiUtilities called U
-include IndicateQiElements called elm
+include IndicateQiElements  called E
+
+include Intervals   called I
+include TimePeriods called T
 
 include IntubatedPeriods
 
-code "Invasive Ventilation Procedure": '37158404' from elm.OMOPSV
+code "Invasive Ventilation Procedure": '37158404' from B.OMOPSV
 
 concept "Ventilation Procedure": {
   "Invasive Ventilation Procedure"
 }
 
-code "Trial of Spontaneous Breathing Procedure": '4308797' from elm.OMOPSV
+code "Trial of Spontaneous Breathing Procedure": '4308797' from B.OMOPSV
 
 concept "Trial of Spontaneous Breathing": {
   "Trial of Spontaneous Breathing Procedure"
 }
 
-code "Inadvertent Extubation Event": '4231838' from elm.OMOPSV
+code "Inadvertent Extubation Event": '4231838' from B.OMOPSV
 
 context Patient
 
 define "Ventilation Procedures":
   [ProcedureOccurrence: "Ventilation Procedure"] p
     let i: U.EnsureDateTimeInterval(p)
-      where i is not null and i overlaps elm."Review Period"
+      where i is not null and i overlaps B."Review Period"
       return all p
 
 define "Ventilation Periods":
@@ -47,18 +49,18 @@ define "Ventilation Periods":
 define "Trial of Spontaneous Breathing Procedures":
   [ProcedureOccurrence: "Trial of Spontaneous Breathing"] p
     let i: U.EnsureDateTimeInterval(p)
-      where i is not null and i overlaps elm."Review Period"
+      where i is not null and i overlaps B."Review Period"
       return all p
       sort by procedureDatetime
 
 define "Inadvertent Extubation Events":
   [Observation: "Inadvertent Extubation Event"] o
-    where o during elm."Review Period"
+    where o during B."Review Period"
     return all o
     sort by observationDatetime
 
 define "Periods without Ventilation":
-  I.SubtractFromInterval(elm."Review Period", "Ventilation Periods")
+  I.SubtractFromInterval(B."Review Period", "Ventilation Periods")
 
 // Mechanical Ventilation and Spontaneous Breathing Trials
 
@@ -131,7 +133,7 @@ define "Visit Results":
                                           visitInterval
                                         )
       return all (visitWithPeriods.fullyContainedPeriods) period
-                   return all elm."Period Result"(
+                   return all E."Period Result"(
                      period,
                          inInitialPopulationForVisit
                      and "Mechanically Ventilated for at least 48 Hours within"(
@@ -144,4 +146,4 @@ define "Visit Results":
                      1
                    )
 
-define Result: elm."Overall Result"(Patient, "Visit Results")
+define Result: E."Overall Result"(Patient, "Visit Results")

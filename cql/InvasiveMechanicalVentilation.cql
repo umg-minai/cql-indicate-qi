@@ -8,9 +8,9 @@
 
 library "InvasiveMechanicalVentilation"
 
-include IndicateQiElements called E
+include IndicateQiBase called B
 
-code "Invasive mechanical ventilation": '37158404' from E.OMOPSV
+code "Invasive mechanical ventilation": '37158404' from B.OMOPSV
 
 concept "Invasive Mechanical Ventilation": {
   "Invasive mechanical ventilation"

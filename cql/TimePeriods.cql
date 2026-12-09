@@ -3,8 +3,11 @@ library "TimePeriods" version '1.0.0'
 using OMOP version 'v5.4'
 
 include OMOPHelpers
-include LocalTimeGermany called L
+
+include IndicateQiBase     called B
 include IndicateQiElements called E
+
+include LocalTimeGermany called L
 
 /// Shifts
 
@@ -131,7 +134,7 @@ define "24-hour Periods in Visits":
 
 define "Intensive Care Visits overlapping Review Period":
   E."Intensive Care Visits" v
-    where v overlaps E."Review Period"
+    where v overlaps B."Review Period"
     return all v
 
 define function "Visits and 24-hour Periods"(visits List<Interval<DateTime>>):
@@ -186,4 +189,4 @@ define function "Visits and 24-hour Periods during Period"(
   )
 
 define "Visits with 24-hour Periods":
-  "Visits and 24-hour Periods during Period"("Intensive Care Visits overlapping Review Period", E."Review Period")
+  "Visits and 24-hour Periods during Period"("Intensive Care Visits overlapping Review Period", B."Review Period")

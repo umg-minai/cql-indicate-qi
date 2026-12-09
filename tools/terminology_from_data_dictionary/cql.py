@@ -54,7 +54,7 @@ def write_cql_library_to_file(output: Output, filename, library_name, concept_de
 
 library {quoted(library_name)}
 
-{extra_include}include IndicateQiElements called E
+{extra_include}include IndicateQiBase called B
 
 """)
         # Write individual codes
@@ -63,7 +63,7 @@ library {quoted(library_name)}
         max_length = max(len(name) for name in names)
         for concept_output, name in zip(sorted_concepts, names):
             padded_name = f'{name}:' + ' ' * (max_length - len(name))
-            system = 'E."OMOPSV Hierarchy"' if concept_output.descendants else 'E.OMOPSV'
+            system = 'B."OMOPSV Hierarchy"' if concept_output.descendants else 'B.OMOPSV'
             file.write(f"code {padded_name} '{concept_output.concept_id}' from {system}\n")
         # Write concept
         concept_lines = ',\n  '.join(names)

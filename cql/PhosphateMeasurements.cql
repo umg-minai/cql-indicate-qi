@@ -8,12 +8,12 @@
 
 library "PhosphateMeasurements"
 
-include IndicateQiElements called E
+include IndicateQiBase called B
 
-code "Phosphate [Mass/volume] in Blood":            '3024232' from E.OMOPSV
-code "Phosphate [Mass/volume] in Serum or Plasma":  '3011904' from E.OMOPSV
-code "Phosphate [Moles/volume] in Blood":           '3018913' from E.OMOPSV
-code "Phosphate [Moles/volume] in Serum or Plasma": '3003458' from E.OMOPSV
+code "Phosphate [Mass/volume] in Blood":            '3024232' from B.OMOPSV
+code "Phosphate [Mass/volume] in Serum or Plasma":  '3011904' from B.OMOPSV
+code "Phosphate [Moles/volume] in Blood":           '3018913' from B.OMOPSV
+code "Phosphate [Moles/volume] in Serum or Plasma": '3003458' from B.OMOPSV
 
 concept "Phosphate Measurements": {
   "Phosphate [Mass/volume] in Blood",

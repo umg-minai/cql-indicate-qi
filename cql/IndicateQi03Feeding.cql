@@ -15,10 +15,12 @@ using OMOP version 'v5.4'
 include OMOPHelpers
 include OMOPFunctions
 
-include LocalTimeGermany called L
-include TimePeriods called T
-include IndicateQiElements called elm
+include IndicateQiBase      called B
 include IndicateQiUtilities called U
+include IndicateQiElements  called E
+
+include TimePeriods      called T
+include LocalTimeGermany called L
 
 include InsulinDrugs
 include InsulinIngredients
@@ -27,29 +29,29 @@ include InsulinStrength
 // Unit should be cal/d but could be reported as just cal in some
 // cases.  The function "Maybe Rewrite Calorie Unit" unifies both cases
 // to cal/d.
-code "Estimated required quantity of energy in 24 hours": '604877' from elm.OMOPSV // observation
+code "Estimated required quantity of energy in 24 hours": '604877' from B.OMOPSV // observation
 
-code "Contraindication to Enteral Feeding": '2100000009' from elm.OMOPSV // observation
+code "Contraindication to Enteral Feeding": '2100000009' from B.OMOPSV // observation
 
 // Unit should be cal/d but could be reported as just cal in some
 // cases.  The function "Maybe Rewrite Calorie Unit" unifies both cases
 // to cal/d.
-code "Calorie Intake Total 24 Hour": '3026267' from elm.OMOPSV // measurement
+code "Calorie Intake Total 24 Hour": '3026267' from B.OMOPSV // measurement
 
-code "CO2 Production Rate": '21490580' from elm.OMOPSV // measurement
+code "CO2 Production Rate": '21490580' from B.OMOPSV // measurement
 
-code "Continuous Renal Replacement Therapy": '37018292' from elm."OMOPSV Hierarchy"
+code "Continuous Renal Replacement Therapy": '37018292' from B."OMOPSV Hierarchy"
 
-code "Hemodialysis":                                              '4120120'  from elm.OMOPSV
-code "Hemofiltration":                                            '4050864'  from elm.OMOPSV
-code "Hemodiafiltration":                                         '4049845'  from elm.OMOPSV
-code "Intermittent Hemodialysis":                                 '4051326'  from elm.OMOPSV
-code "Intermittent Hemodialysis with Continuous Ultrafiltration": '4050862'  from elm.OMOPSV
-code "Intermittent Hemodialysis with Sequential Ultrafiltration": '4051327'  from elm.OMOPSV
-code "Intermittent Hemofiltration":                               '4050865'  from elm.OMOPSV
-code "Intermittent Hemodiafiltration":                            '4052538'  from elm.OMOPSV
-code "Sustained Low-efficiency Dialysis":                         '44783963' from elm.OMOPSV
-code "Prolonged Intermittent Renal Replacement Therapy":          '619390'   from elm.OMOPSV
+code "Hemodialysis":                                              '4120120'  from B.OMOPSV
+code "Hemofiltration":                                            '4050864'  from B.OMOPSV
+code "Hemodiafiltration":                                         '4049845'  from B.OMOPSV
+code "Intermittent Hemodialysis":                                 '4051326'  from B.OMOPSV
+code "Intermittent Hemodialysis with Continuous Ultrafiltration": '4050862'  from B.OMOPSV
+code "Intermittent Hemodialysis with Sequential Ultrafiltration": '4051327'  from B.OMOPSV
+code "Intermittent Hemofiltration":                               '4050865'  from B.OMOPSV
+code "Intermittent Hemodiafiltration":                            '4052538'  from B.OMOPSV
+code "Sustained Low-efficiency Dialysis":                         '44783963' from B.OMOPSV
+code "Prolonged Intermittent Renal Replacement Therapy":          '619390'   from B.OMOPSV
 
 concept "Other Renal Replacement Therapy": {
   "Hemodialysis",
@@ -64,10 +66,10 @@ concept "Other Renal Replacement Therapy": {
   "Prolonged Intermittent Renal Replacement Therapy"
 }
 
-code "Phosphate in Serum or Plasma (Moles/volume)": '3003458' from elm.OMOPSV
-code "Phosphate in Serum or Plasma (Mass/volume)":  '3011904' from elm.OMOPSV
-code "Phosphate in Blood (Moles/volume)":           '3018913' from elm.OMOPSV
-code "Phosphate in Blood (Mass/volume)":            '3024232' from elm.OMOPSV
+code "Phosphate in Serum or Plasma (Moles/volume)": '3003458' from B.OMOPSV
+code "Phosphate in Serum or Plasma (Mass/volume)":  '3011904' from B.OMOPSV
+code "Phosphate in Blood (Moles/volume)":           '3018913' from B.OMOPSV
+code "Phosphate in Blood (Mass/volume)":            '3024232' from B.OMOPSV
 
 concept "Phosphate Measurement": {
   "Phosphate in Serum or Plasma (Moles/volume)",
@@ -213,7 +215,7 @@ define function "Maybe Rewrite Calorie Unit"(quantity        Quantity,
       Quantity{ value: (convert quantity to 'cal').value, unit: 'cal/d' }
     when convert quantity to 'kcal/kg/(24.h)' is not null then
       (1) _
-        let bodyWeight: elm."Most Recent Body Weight Measurement Before"(observationTime)
+        let bodyWeight: E."Most Recent Body Weight Measurement Before"(observationTime)
           return if bodyWeight is not null then
                    quantity * bodyWeight // cal/d or equivalent
                  else
@@ -226,7 +228,7 @@ define function "Maybe Rewrite Calorie Unit"(quantity        Quantity,
                    )
     when convert quantity to 'cal/kg' is not null then
       (1) _
-        let bodyWeight: elm."Most Recent Body Weight Measurement Before"(observationTime)
+        let bodyWeight: E."Most Recent Body Weight Measurement Before"(observationTime)
           return if bodyWeight is not null then
                    Quantity{
                      value: (convert (quantity * bodyWeight) to 'cal').value,
@@ -293,7 +295,7 @@ define function "Renal Replacement Therapy Procedure in Period"(period Interval<
 
 define function "Initial Calorie Target via CO2 Production Rate"(previousPeriod Interval<DateTime>):
   (1) _
-    let bodyMassIndex:            elm."Body Mass Index Before"(end of previousPeriod),
+    let bodyMassIndex:            E."Body Mass Index Before"(end of previousPeriod),
         "co2Production":          "Median CO2 Production Rate in Period"(previousPeriod),
         "co2ProductionIn ml/min": convert "co2Production" to 'ml/min'
       return if     bodyMassIndex is not null
@@ -312,9 +314,9 @@ define function "Initial Calorie Target via CO2 Production Rate"(previousPeriod 
 
 define function "Initial Calorie Target via BMI"(targetTime DateTime):
   (1) _
-    let bodyMassIndex: elm."Body Mass Index Before"(targetTime),
-        bodyWeight:    elm."Most Recent Body Weight Measurement Before"(targetTime),
-        bodyHeight:    elm."Most Recent Body Height Measurement Before"(targetTime)
+    let bodyMassIndex: E."Body Mass Index Before"(targetTime),
+        bodyWeight:    E."Most Recent Body Weight Measurement Before"(targetTime),
+        bodyHeight:    E."Most Recent Body Height Measurement Before"(targetTime)
       return case
                when bodyMassIndex is not null
                     and bodyWeight is not null
@@ -331,7 +333,7 @@ define function "Initial Calorie Target via BMI"(targetTime DateTime):
                               null
                             else
                               24 'kcal/d/kg'
-                              * elm."Ideal Body Weight for Height"(
+                              * E."Ideal Body Weight for Height"(
                                   bodyHeightQuantity,
                                   Patient.genderConcept
                                 )
@@ -506,7 +508,7 @@ define "Visit Results":
                    where not Exists("Contraindication to Enteral Feeding Observations" o
                                       where o in period
                                       return all o)
-                   return all elm."Period Result"(
+                   return all E."Period Result"(
                      period,
                      inInitialPopulationForVisit,
                      // There is either 0 or 1 good periods during period.
@@ -515,4 +517,4 @@ define "Visit Results":
                      1
                    )
 
-define Result: elm."Overall Result"(Patient, "Visit Results")
+define Result: E."Overall Result"(Patient, "Visit Results")

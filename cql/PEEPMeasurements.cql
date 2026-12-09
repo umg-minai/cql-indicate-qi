@@ -8,15 +8,15 @@
 
 library "PEEPMeasurements"
 
-include IndicateQiElements called E
+include IndicateQiBase called B
 
-code "Best positive end expiratory pressure":               '4160171' from E.OMOPSV
-code "Extrinsic PEEP Respiratory system":                   '42528515' from E.OMOPSV
-code "Intrinsic PEEP Respiratory system":                   '3035822' from E.OMOPSV
-code "Positive end expiratory pressure":                    '4353713' from E.OMOPSV
-code "Positive end expiratory pressure setting":            '4216746' from E.OMOPSV
-code "Positive end expiratory pressure setting Ventilator": '3022875' from E.OMOPSV
-code "Total PEEP Respiratory system":                       '42527140' from E.OMOPSV
+code "Best positive end expiratory pressure":               '4160171' from B.OMOPSV
+code "Extrinsic PEEP Respiratory system":                   '42528515' from B.OMOPSV
+code "Intrinsic PEEP Respiratory system":                   '3035822' from B.OMOPSV
+code "Positive end expiratory pressure":                    '4353713' from B.OMOPSV
+code "Positive end expiratory pressure setting":            '4216746' from B.OMOPSV
+code "Positive end expiratory pressure setting Ventilator": '3022875' from B.OMOPSV
+code "Total PEEP Respiratory system":                       '42527140' from B.OMOPSV
 
 concept "PEEPMeasurements": {
   "Best positive end expiratory pressure",

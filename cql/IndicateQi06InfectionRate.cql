@@ -11,29 +11,31 @@ using OMOP version 'v5.4'
 
 include OMOPHelpers
 
-include TimePeriods called T
-include IndicateQiElements called elm
+include IndicateQiBase      called B
 include IndicateQiUtilities called U
+include IndicateQiElements  called E
+
+include TimePeriods called T
 
 // Terminology
 
 // Central Venous Catheter Device
 
-code "Central Venous Catheter Device": '4179206' from elm."OMOPSV Hierarchy"
+code "Central Venous Catheter Device": '4179206' from B."OMOPSV Hierarchy"
 
 // CVT Infection
 
-code "CRBSI, general":                                                     '42537216' from elm.OMOPSV
-code "Infection of Intravenous Catheter":                                  '4149606'  from elm.OMOPSV
-code "Infection of Hemodialyses Catheter":                                 '764921'   from elm.OMOPSV
-code "Infection associated with totally implantable venous access device": '43021261' from elm.OMOPSV
-code "Infection of central venous catheter exit site":                     '4326841'  from elm.OMOPSV
-code "Infection of hemodialysis temporary catheter":                       '764924'   from elm.OMOPSV
-code "CLABSI - central line associated bloodstream infection":             '42537043' from elm.OMOPSV
-code "Candidemia associated with intravascular line":                      '4201197'  from elm.OMOPSV
-code "Infection of bloodstream associated with hemodialysis catheter":     '42537495' from elm.OMOPSV
-code "Infection of bloodstream associated with temporary hemodialysis catheter": '42537540' from elm.OMOPSV
-code "Infection of bloodstream associated with tunneled hemodialysis catheter":  '42537497' from elm.OMOPSV
+code "CRBSI, general":                                                     '42537216' from B.OMOPSV
+code "Infection of Intravenous Catheter":                                  '4149606'  from B.OMOPSV
+code "Infection of Hemodialyses Catheter":                                 '764921'   from B.OMOPSV
+code "Infection associated with totally implantable venous access device": '43021261' from B.OMOPSV
+code "Infection of central venous catheter exit site":                     '4326841'  from B.OMOPSV
+code "Infection of hemodialysis temporary catheter":                       '764924'   from B.OMOPSV
+code "CLABSI - central line associated bloodstream infection":             '42537043' from B.OMOPSV
+code "Candidemia associated with intravascular line":                      '4201197'  from B.OMOPSV
+code "Infection of bloodstream associated with hemodialysis catheter":     '42537495' from B.OMOPSV
+code "Infection of bloodstream associated with temporary hemodialysis catheter": '42537540' from B.OMOPSV
+code "Infection of bloodstream associated with tunneled hemodialysis catheter":  '42537497' from B.OMOPSV
 
 concept "Catheter-related Bloodstream Infection": {
   "CRBSI, general",
@@ -51,9 +53,9 @@ concept "Catheter-related Bloodstream Infection": {
 
 // Ventilation: Procedure, Infection (Pneumonia)
 
-code "Invasive Ventilation": '37158404' from elm.OMOPSV
+code "Invasive Ventilation": '37158404' from B.OMOPSV
 
-code "Ventilator associated Pneumonia": '259992' from elm.OMOPSV
+code "Ventilator associated Pneumonia": '259992' from B.OMOPSV
 
 context Patient
 
@@ -207,11 +209,11 @@ define "Visit Results":
   (T."Visits with 24-hour Periods") visitWithPeriods
     let inInitialPopulationForVisit: "Is in Initial Population"(visitWithPeriods.visit)
       return all (visitWithPeriods.fullyContainedPeriods) period
-                   return all elm."Period Result"(
+                   return all E."Period Result"(
                      period,
                      inInitialPopulationForVisit,
                      0,
                      1 // TODO(moringenj): infection → 1000 , else → 0
                    )
 
-define Result: elm."Overall Result"(Patient, "Visit Results")
+define Result: E."Overall Result"(Patient, "Visit Results")

@@ -8,9 +8,9 @@
 
 library "TrialOfSpontaneousBreathing"
 
-include IndicateQiElements called E
+include IndicateQiBase called B
 
-code "Trial of spontaneous breathing": '4308797' from E.OMOPSV
+code "Trial of spontaneous breathing": '4308797' from B.OMOPSV
 
 concept "Trial Of Spontaneous Breathing": {
   "Trial of spontaneous breathing"

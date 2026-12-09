@@ -8,11 +8,11 @@
 
 library "IdealBodyWeight"
 
-include IndicateQiElements called E
+include IndicateQiBase called B
 
-code "Adjusted ideal body weight": '1073500' from E.OMOPSV
-code "Ideal body weight":          '4062985' from E.OMOPSV
-code "Ideal body weight":          '3032445' from E.OMOPSV
+code "Adjusted ideal body weight": '1073500' from B.OMOPSV
+code "Ideal body weight":          '4062985' from B.OMOPSV
+code "Ideal body weight":          '3032445' from B.OMOPSV
 
 concept "Ideal Body Weight": {
   "Adjusted ideal body weight",

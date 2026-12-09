@@ -4,8 +4,9 @@ using OMOP version 'v5.4'
 
 include OMOPHelpers
 
+include IndicateQiBase      called B
 include IndicateQiUtilities called U
-include IndicateQiElements called E
+include IndicateQiElements  called E
 
 include IntubationProcedures
 include ExtubationProcedures

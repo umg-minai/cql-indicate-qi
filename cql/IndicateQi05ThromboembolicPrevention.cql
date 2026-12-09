@@ -12,9 +12,10 @@ using OMOP version 'v5.4'
 
 include OMOPHelpers
 
-include TimePeriods called T
 include IndicateQiUtilities called U
-include IndicateQiElements called elm
+include IndicateQiElements  called E
+
+include TimePeriods called T
 
 include AnticoagulationDrugs
 
@@ -44,11 +45,11 @@ define "Visit Results":
       // complete 24-hour period.  For each of the considered periods,
       // one of the results 0/1 and 1/1 is generated.
       return all (Skip(visitWithPeriods.fullyContainedPeriods, 1)) period
-                   return all elm."Period Result"(
+                   return all E."Period Result"(
                      period,
                      inInitialPopulationForVisit,
                      if "24-hour Period with Conforming Medication"(period) then 1 else 0,
                      1
                    )
 
-define Result: elm."Overall Result"(Patient, "Visit Results")
+define Result: E."Overall Result"(Patient, "Visit Results")

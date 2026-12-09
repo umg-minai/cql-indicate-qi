@@ -11,14 +11,17 @@ library "IndicateQi08AdvanceCarePlan" version '1.0.0'
 using OMOP version 'v5.4'
 
 include OMOPHelpers
-include IndicateQiElements called elm
+
+include IndicateQiBase     called B
+include IndicateQiElements called E
+
 include TimePeriods called T
 
-code "Advance Care Plan Agreed": '36685263' from elm.OMOPSV
+code "Advance Care Plan Agreed": '36685263' from B.OMOPSV
 
-code "Consultation with Patient":              '37164964' from elm.OMOPSV
-code "Face to Face Consultation with Patient": '37168078' from elm.OMOPSV
-code "New Patient Consultation":               '4089048'  from elm.OMOPSV
+code "Consultation with Patient":              '37164964' from B.OMOPSV
+code "Face to Face Consultation with Patient": '37168078' from B.OMOPSV
+code "New Patient Consultation":               '4089048'  from B.OMOPSV
 
 concept "Consultation with Patient Observation": {
   "Consultation with Patient",
@@ -26,10 +29,10 @@ concept "Consultation with Patient Observation": {
   "New Patient Consultation"
 }
 
-code "Discussion about Care Plan with Family": '4247376' from elm.OMOPSV
+code "Discussion about Care Plan with Family": '4247376' from B.OMOPSV
 
-code "Patient Has Designated a Decision-Maker": '45877806' from elm.OMOPSV
-code "Active Healthcare Surrogate":             '762209'   from elm.OMOPSV
+code "Patient Has Designated a Decision-Maker": '45877806' from B.OMOPSV
+code "Active Healthcare Surrogate":             '762209'   from B.OMOPSV
 
 concept "Decision Authority Documented": {
   "Patient Has Designated a Decision-Maker",
@@ -98,7 +101,7 @@ define "Visit Results":
                                        start of visitInterval
                                      )
       return all (visitWithPeriods.fullyContainedPeriods) period
-                   return all elm."Period Result"(
+                   return all E."Period Result"(
                      period,
                      // From all fully contained 24-hour periods, exclude those
                      // that end within the first 72 hours of the visit since
@@ -112,4 +115,4 @@ define "Visit Results":
                      3
                    )
 
-define Result: elm."Overall Result"(Patient, "Visit Results")
+define Result: E."Overall Result"(Patient, "Visit Results")

@@ -13,8 +13,11 @@ library "IndicateQi04GlucoseControl" version '1.0.0'
 using OMOP version 'v5.4'
 
 include OMOPHelpers
-include IndicateQiElements called elm
+
+include IndicateQiBase      called B
 include IndicateQiUtilities called U
+include IndicateQiElements  called E
+
 include TimePeriods called T
 
 parameter "Acceptable Glucose Levels"
@@ -26,27 +29,27 @@ parameter "Maximum Time between consecutive Non-acceptable Glucose Levels"
 parameter "Maximum Time between consecutive Glucose Levels"
   default 10 'h'
 
-code "Glucose in Arterial Blood (Mass/volume)":                 '3031266' from elm.OMOPSV
-code "Glucose in Arterial Blood (Moles/volume)":                '3044242' from elm.OMOPSV
-code "Glucose in Blood (Mass/volume)":                          '3000483' from elm.OMOPSV
-code "Glucose in Blood (Moles/volume)":                         '3020491' from elm.OMOPSV
-code "Glucose in Capillary Blood (Mass/volume)":                '3004077' from elm.OMOPSV
-code "Glucose in Capillary Blood by Glucometer (Mass/volume)":  '3034962' from elm.OMOPSV
-code "Glucose in Capillary Blood by Glucometer (Moles/volume)": '3001501' from elm.OMOPSV
-code "Glucose in Mixed Venous Blood (Mass/volume)":             '1092148' from elm.OMOPSV
-code "Glucose in Mixed Venous Blood (Moles/volume)":            '1761753' from elm.OMOPSV
-code "Glucose in Serum or Plasma (Mass/volume)":                '3004501' from elm.OMOPSV
-code "Glucose in Serum or Plasma (Moles/volume)":               '3013826' from elm.OMOPSV
-code "Glucose in Venous Blood (Mass/volume)":                   '3033408' from elm.OMOPSV
-code "Glucose in Venous Blood (Moles/volume)":                  '3038515' from elm.OMOPSV
-code "Glucose in Arterial Blood by Glucometer (Mass/volume)":   '1091312'  from elm.OMOPSV
-code "Glucose in Venous Blood by Glucometer (Mass/volume)":     '1092005'  from elm.OMOPSV
-code "Glucose in Blood by Automated Test Strip (Mass/volume)":  '3011424'  from elm.OMOPSV
-code "Glucose in Blood by Automated Test Strip (Moles/volume)": '43055143' from elm.OMOPSV
-code "Glucose in Blood by Test Strip Manual (Mass/volume)":     '3014053'  from elm.OMOPSV
-code "Glucose in Capillary Blood (Moles/volume)":               '3040151'  from elm.OMOPSV
-code "Glucose in Serum, Plasma or Blood (Mass/volume)":         '44816672' from elm.OMOPSV
-code "Glucose in Serum, Plasma or Blood (Moles/volume)":        '46236948' from elm.OMOPSV
+code "Glucose in Arterial Blood (Mass/volume)":                 '3031266' from B.OMOPSV
+code "Glucose in Arterial Blood (Moles/volume)":                '3044242' from B.OMOPSV
+code "Glucose in Blood (Mass/volume)":                          '3000483' from B.OMOPSV
+code "Glucose in Blood (Moles/volume)":                         '3020491' from B.OMOPSV
+code "Glucose in Capillary Blood (Mass/volume)":                '3004077' from B.OMOPSV
+code "Glucose in Capillary Blood by Glucometer (Mass/volume)":  '3034962' from B.OMOPSV
+code "Glucose in Capillary Blood by Glucometer (Moles/volume)": '3001501' from B.OMOPSV
+code "Glucose in Mixed Venous Blood (Mass/volume)":             '1092148' from B.OMOPSV
+code "Glucose in Mixed Venous Blood (Moles/volume)":            '1761753' from B.OMOPSV
+code "Glucose in Serum or Plasma (Mass/volume)":                '3004501' from B.OMOPSV
+code "Glucose in Serum or Plasma (Moles/volume)":               '3013826' from B.OMOPSV
+code "Glucose in Venous Blood (Mass/volume)":                   '3033408' from B.OMOPSV
+code "Glucose in Venous Blood (Moles/volume)":                  '3038515' from B.OMOPSV
+code "Glucose in Arterial Blood by Glucometer (Mass/volume)":   '1091312'  from B.OMOPSV
+code "Glucose in Venous Blood by Glucometer (Mass/volume)":     '1092005'  from B.OMOPSV
+code "Glucose in Blood by Automated Test Strip (Mass/volume)":  '3011424'  from B.OMOPSV
+code "Glucose in Blood by Automated Test Strip (Moles/volume)": '43055143' from B.OMOPSV
+code "Glucose in Blood by Test Strip Manual (Mass/volume)":     '3014053'  from B.OMOPSV
+code "Glucose in Capillary Blood (Moles/volume)":               '3040151'  from B.OMOPSV
+code "Glucose in Serum, Plasma or Blood (Mass/volume)":         '44816672' from B.OMOPSV
+code "Glucose in Serum, Plasma or Blood (Moles/volume)":        '46236948' from B.OMOPSV
 
 concept "Glucose Level": {
   "Glucose in Arterial Blood (Mass/volume)",
@@ -102,7 +105,7 @@ define "Glucose Measurements":
     sort by measurementDatetime
 
 define "Glucose Measurements With Neighbors":
-  elm."Measurements with Neighbors"("Glucose Measurements")
+  E."Measurements with Neighbors"("Glucose Measurements")
 
 // Glucose levels
 
@@ -245,11 +248,11 @@ define "Visit Results":
                    // quotient will be 0/0 which evaluates to null so
                    // that the period result is recognized as
                    // denominator exclusion.
-                   return all elm."Period Result"(
+                   return all E."Period Result"(
                      period,
                      inInitialPopulationForVisit,
                      Count((goodShifts) s where s during period),
                      Count((shifts)     s where s during period)
                    )
 
-define Result: elm."Overall Result"(Patient, "Visit Results")
+define Result: E."Overall Result"(Patient, "Visit Results")

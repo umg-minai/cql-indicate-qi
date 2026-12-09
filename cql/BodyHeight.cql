@@ -8,12 +8,12 @@
 
 library "BodyHeight"
 
-include IndicateQiElements called E
+include IndicateQiBase called B
 
-code "Body height":           '607590' from E.OMOPSV
-code "Body height":           '3036277' from E.OMOPSV
-code "Recumbent body height": '600652' from E.OMOPSV
-code "Standing height":       '4093975' from E.OMOPSV
+code "Body height":           '607590' from B.OMOPSV
+code "Body height":           '3036277' from B.OMOPSV
+code "Recumbent body height": '600652' from B.OMOPSV
+code "Standing height":       '4093975' from B.OMOPSV
 
 concept "Body Height": {
   "Body height",

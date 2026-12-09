@@ -8,19 +8,19 @@
 
 library "RenalReplacementTherapyProcedures"
 
-include IndicateQiElements called E
+include IndicateQiBase called B
 
 code "Continuous renal replacement therapy":                      '37018292' from E."OMOPSV Hierarchy"
-code "Hemodiafiltration":                                         '4049845' from E.OMOPSV
-code "Hemodialysis":                                              '4120120' from E.OMOPSV
-code "Hemofiltration":                                            '4050864' from E.OMOPSV
-code "Intermittent hemodiafiltration":                            '4052538' from E.OMOPSV
-code "Intermittent hemodialysis":                                 '4051326' from E.OMOPSV
-code "Intermittent hemodialysis with continuous ultrafiltration": '4050862' from E.OMOPSV
-code "Intermittent hemodialysis with sequential ultrafiltration": '4051327' from E.OMOPSV
-code "Intermittent hemofiltration":                               '4050865' from E.OMOPSV
-code "Prolonged intermittent renal replacement therapy":          '619390' from E.OMOPSV
-code "Sustained low-efficiency dialysis":                         '44783963' from E.OMOPSV
+code "Hemodiafiltration":                                         '4049845' from B.OMOPSV
+code "Hemodialysis":                                              '4120120' from B.OMOPSV
+code "Hemofiltration":                                            '4050864' from B.OMOPSV
+code "Intermittent hemodiafiltration":                            '4052538' from B.OMOPSV
+code "Intermittent hemodialysis":                                 '4051326' from B.OMOPSV
+code "Intermittent hemodialysis with continuous ultrafiltration": '4050862' from B.OMOPSV
+code "Intermittent hemodialysis with sequential ultrafiltration": '4051327' from B.OMOPSV
+code "Intermittent hemofiltration":                               '4050865' from B.OMOPSV
+code "Prolonged intermittent renal replacement therapy":          '619390' from B.OMOPSV
+code "Sustained low-efficiency dialysis":                         '44783963' from B.OMOPSV
 
 concept "Renal Replacement Therapy Procedures": {
   "Continuous renal replacement therapy",

@@ -8,41 +8,29 @@ using OMOP version 'v5.4'
 
 include OMOPHelpers
 
+include IndicateQiBase      called B
 include IndicateQiUtilities called U
-
-// TODO: @sgibb,: drop default value when leaving testing environment
-parameter "Review Period"
-    default Interval[@1005-04-05T00:00:00.0, @3025-04-20T00:00:00.0)
-
-// Terminology
-// The OMOPSV (OMOP Standard Vocabulary) codesystem is built-in and
-// uses the OMOP concept id as code.
-// SV = Standardized Vocabulary
-// In the hierarchical variant, each concept designates the sets of
-// its ancestors (which includes the concept itself).
-codesystem OMOPSV: 'https://fhir-terminology.ohdsi.org'
-codesystem "OMOPSV Hierarchy": 'https://fhir-terminology.ohdsi.org?hierarchical'
 
 // Visit
 
-code "Intensive Care": '32037' from OMOPSV
+code "Intensive Care": '32037' from B.OMOPSV
 
-code "Intubation Tube": '4097216' from "OMOPSV Hierarchy"
+code "Intubation Tube": '4097216' from B."OMOPSV Hierarchy"
 
-code "Body Height": '3036277' from OMOPSV
+code "Body Height": '3036277' from B.OMOPSV
 
-code "Body Weight": '4099154' from OMOPSV
+code "Body Weight": '4099154' from B.OMOPSV
 
-code "Ideal body weight (SNOMED)": '4062985' from OMOPSV
-code "Ideal body weight (LOINC)": '3032445' from OMOPSV
+code "Ideal body weight (SNOMED)": '4062985' from B.OMOPSV
+code "Ideal body weight (LOINC)": '3032445' from B.OMOPSV
 
 concept "Ideal body weight": {
   "Ideal body weight (SNOMED)",
   "Ideal body weight (LOINC)"
 }
 
-code "Gender Female": '8532' from OMOPSV
-code "Gender Male":   '8507' from OMOPSV
+code "Gender Female": '8532' from B.OMOPSV
+code "Gender Male":   '8507' from B.OMOPSV
 
 define function "Ideal Body Weight for Height"(Height Quantity, Gender Code):
   // The Devine formula is applicable to adults of at least 152.4 cm
@@ -72,7 +60,7 @@ define function "Ideal Body Weight for Height"(Height Quantity, Gender Code):
 context Patient
 
 define "Age at Start of Review Period":
-  AgeInYearsAt(date from start of "Review Period")
+  AgeInYearsAt(date from start of B."Review Period")
 
 define "Body Height Measurements":
   [Measurement: "Body Height"] m
@@ -181,19 +169,19 @@ elm."Intensive Care Visits in Review Period"
 */
 define "Intensive Care Visits in Review Period":
   "Intensive Care Visits" v
-    where v during "Review Period"
+    where v during B."Review Period"
     return all v
 
 /*
 @examples
 include "IndicateQiElements" called elm
-code "Glucose": '3020491' from elm.OMOPSV
+code "Glucose": '3020491' from B.OMOPSV
 elm."Measurements in Review Period" m where m.measurementConcept ~ "Glucose"
 */
 define "Measurements in Review Period":
-    [Measurement] m
-        where m.measurementDatetime in "Review Period"
-        return all m
+  [Measurement] m
+    where m.measurementDatetime in B."Review Period"
+    return all m
 
 /*
 @title: Lenght of stay
@@ -273,6 +261,6 @@ define function "Overall Result"(
 ):
   {
     patient:      patient,
-    reviewPeriod: "Review Period",
+    reviewPeriod: B."Review Period",
     periods:      Flatten(periodResultsByVisit)
   }

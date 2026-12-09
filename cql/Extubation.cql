@@ -8,13 +8,13 @@
 
 library "Extubation"
 
-include IndicateQiElements called E
+include IndicateQiBase called B
 
-code "Extubation of trachea":                         '4148972' from E.OMOPSV
-code "Inadvertent tracheal extubation":               '4231838' from E.OMOPSV
-code "Removal of endotracheal tube":                  '4150627' from E.OMOPSV
-code "Removal of tracheostomy tube":                  '4012607' from E.OMOPSV
-code "Ventilating tube removal by another physician": '4195943' from E.OMOPSV
+code "Extubation of trachea":                         '4148972' from B.OMOPSV
+code "Inadvertent tracheal extubation":               '4231838' from B.OMOPSV
+code "Removal of endotracheal tube":                  '4150627' from B.OMOPSV
+code "Removal of tracheostomy tube":                  '4012607' from B.OMOPSV
+code "Ventilating tube removal by another physician": '4195943' from B.OMOPSV
 
 concept "Extubation": {
   "Extubation of trachea",

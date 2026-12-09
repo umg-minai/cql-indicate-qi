@@ -14,12 +14,14 @@ using OMOP version 'v5.4'
 include OMOPHelpers
 
 include TimePeriods called T
+
+include IndicateQiBase      called B
 include IndicateQiUtilities called U
-include IndicateQiElements called elm
+include IndicateQiElements  called E
 
 include MobilizationProcedures
 
-code "Order to not Mobilise": '2100000008' from elm.OMOPSV
+code "Order to not Mobilise": '2100000008' from B.OMOPSV
 
 context Patient
 
@@ -58,7 +60,7 @@ define "Visit Results":
       return all (visitWithPeriods.fullyContainedPeriods) period
                    let hasMobilisation:    "Has Mobilisation"(period),
                        orderToNotMobilize: "Has Order to not Mobilise"(period)
-                     return all elm."Period Result"(
+                     return all E."Period Result"(
                        period,
                        inInitialPopulationForVisit,
                        case
@@ -69,4 +71,4 @@ define "Visit Results":
                        1
                      )
 
-define Result: elm."Overall Result"(Patient, "Visit Results")
+define Result: E."Overall Result"(Patient, "Visit Results")

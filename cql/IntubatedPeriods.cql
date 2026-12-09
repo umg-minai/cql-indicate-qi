@@ -9,8 +9,8 @@ include IndicateQiUtilities called U
 include IndicateQiElements  called E
 
 include EndotrachealTube
-include IntubationProcedures
-include ExtubationProcedures
+include EndotrachealIntubation
+include Extubation
 
 context Patient
 
@@ -29,12 +29,12 @@ define "Intubated Periods via Device Exposure":
 // Intubated via procedure
 
 define "Intubation Procedures":
-  [ProcedureOccurrence: IntubationProcedures."Intubation Procedure"] p
+  [ProcedureOccurrence: EndotrachealIntubation."Endotracheal intubation"] p
     where U.CheckDateTimeInterval(p)
     sort by procedureDatetime
 
 define "Extubation Procedures":
-  [ProcedureOccurrence: ExtubationProcedures."Extubation Procedure"] p
+  [ProcedureOccurrence: Extubation."Extubation (Procedure)"] p
     where U.CheckDateTimeInterval(p)
     sort by procedureDatetime
 

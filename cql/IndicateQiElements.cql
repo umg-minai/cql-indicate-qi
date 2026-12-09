@@ -11,26 +11,11 @@ include OMOPHelpers
 include IndicateQiBase      called B
 include IndicateQiUtilities called U
 
-// Visit
-
-code "Intensive Care": '32037' from B.OMOPSV
-
-code "Intubation Tube": '4097216' from B."OMOPSV Hierarchy"
-
-code "Body Height": '3036277' from B.OMOPSV
-
-code "Body Weight": '4099154' from B.OMOPSV
-
-code "Ideal body weight (SNOMED)": '4062985' from B.OMOPSV
-code "Ideal body weight (LOINC)": '3032445' from B.OMOPSV
-
-concept "Ideal body weight": {
-  "Ideal body weight (SNOMED)",
-  "Ideal body weight (LOINC)"
-}
-
-code "Gender Female": '8532' from B.OMOPSV
-code "Gender Male":   '8507' from B.OMOPSV
+include IntensiveCareVisit
+include BodyHeight
+include BodyWeight
+include IdealBodyWeight
+include IBWSexCoefficient
 
 define function "Ideal Body Weight for Height"(Height Quantity, Gender Code):
   // The Devine formula is applicable to adults of at least 152.4 cm
@@ -47,9 +32,9 @@ define function "Ideal Body Weight for Height"(Height Quantity, Gender Code):
              else
                Quantity{
                  value: case
-                          when Gender ~ "Gender Female" then
+                          when Gender ~ IBWSexCoefficient."Gender Female (Gender)" then
                             45.5 + heightPart
-                          when Gender ~ "Gender Male" then
+                          when Gender ~ IBWSexCoefficient."Gender Male (Gender)" then
                             50 + heightPart
                           else
                             47.75 + heightPart
@@ -63,7 +48,7 @@ define "Age at Start of Review Period":
   AgeInYearsAt(date from start of B."Review Period")
 
 define "Body Height Measurements":
-  [Measurement: "Body Height"] m
+  [Measurement: BodyHeight."Body height"] m
     return all m
     sort by measurementDatetime desc
 
@@ -73,7 +58,7 @@ define function "Most Recent Body Height Measurement Before"(targetTime DateTime
           return all m)
 
 define "Body Weight Measurements":
-  [Measurement: "Body Weight"] m
+  [Measurement: BodyWeight."Body weight"] m
     return all m
     sort by measurementDatetime desc
 
@@ -83,7 +68,7 @@ define function "Most Recent Body Weight Measurement Before"(targetTime DateTime
           return all m)
 
 define "Ideal Body Weight Measurements":
-  [Measurement: "Ideal body weight"] m
+  [Measurement: IdealBodyWeight."Ideal body weight"] m
     where U.EnsureQuantityWithUnit('Ideal body weight', m, 'kg') is not null
     return all m
     sort by measurementDatetime desc
@@ -135,7 +120,7 @@ include "IndicateQiElements" called elm
 elm."Intensive Care Visits"
 */
 define "Intensive Care Visit Occurrences":
-  [VisitOccurrence: "Intensive Care"] v
+  [VisitOccurrence: IntensiveCareVisit."Intensive Care Visit"] v
     let i: U.EnsureDateTimeInterval(v)
       where i is not null
             and i.low < i.high // silently drop visits with low = high
@@ -143,7 +128,7 @@ define "Intensive Care Visit Occurrences":
       sort by low
 
 define "Intensive Care Visit Details":
-  [VisitDetail: "Intensive Care"] v
+  [VisitDetail: IntensiveCareVisit."Intensive Care Visit"] v
     let i: U.EnsureDateTimeInterval(v)
       where i is not null
             and i.low < i.high // silently drop visit details with low = high

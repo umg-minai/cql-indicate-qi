@@ -17,77 +17,22 @@ using OMOP version 'v5.4'
 
 include OMOPHelpers
 
-include IndicateQiBase      called B
 include IndicateQiUtilities called U
 include IndicateQiElements  called E
 
 include Intervals called I
 include TimePeriods called T
 
-include TidalVolumeMeasurements
+include InvasiveMechanicalVentilation
+include AcuteRespiratoryDistressSyndromeARDS
+include HorowitzIndexPaO2FiO2
+include OxygenPartialPressureInArterialBlood
+include FractionOfInspiredOxygenFiO2
+include PEEPConcept
+include TidalVolumeVt
+include PlateauPressurePplat
+
 include IntubatedPeriods
-
-code "Invasive Ventilation Procedure": '37158404' from B.OMOPSV
-
-code "ARDS Condition": '4195694' from B.OMOPSV // ICD10 based code: '45552897'
-
-code "Horowitz index in Arterial blood":                                         '3029943' from B.OMOPSV
-code "Horowitz index adjusted to patients actual temperature in Arterial blood": '3029268' from B.OMOPSV
-concept "PaO2/FiO2 (Horowitz index) Measurement": {
-  "Horowitz index in Arterial blood",
-  "Horowitz index adjusted to patients actual temperature in Arterial blood"
-}
-
-code "PaO2 Default Measurement":              '3027801' from B.OMOPSV
-code "PaO2 Temperature Adjusted Measurement": '3022803' from B.OMOPSV
-
-concept "PaO2 Measurement": {
-  "PaO2 Default Measurement",
-  "PaO2 Temperature Adjusted Measurement"
-}
-
-code "Inspired oxygen concentration":                                         '4353936' from B.OMOPSV
-code "Oxygen/Inspired gas Respiratory system --on ventilator":                '3026238' from B.OMOPSV
-code "Oxygen/Inspired gas Respiratory system by O2 Analyzer --on ventilator": '3025408' from B.OMOPSV
-code "Oxygen/Total gas setting [Volume Fraction] Ventilator":                 '3024882' from B.OMOPSV
-
-concept "FiO2 Measurement": {
-  "Inspired oxygen concentration",
-  "Oxygen/Inspired gas Respiratory system --on ventilator",
-  "Oxygen/Inspired gas Respiratory system by O2 Analyzer --on ventilator",
-  "Oxygen/Total gas setting [Volume Fraction] Ventilator"
-}
-
-code "Total PEEP Respiratory system":                       '42527140' from B.OMOPSV // LOINC   measurement
-code "Positive end expiratory pressure setting Ventilator": '3022875'  from B.OMOPSV // LOINC   measurement
-code "Positive end expiratory pressure setting":            '4216746'  from B.OMOPSV // SNOMED  observation
-code "Positive end expiratory pressure":                    '4353713'  from B.OMOPSV // SNOMED  observation
-
-concept "PEEP Measurement": {
-  "Total PEEP Respiratory system",
-  "Positive end expiratory pressure setting Ventilator"
-}
-
-concept "PEEP Observation": {
-  "Positive end expiratory pressure setting",
-  "Positive end expiratory pressure"
-}
-
-code "Airway plateau pressure":                                                             '44782825' from B.OMOPSV
-code "Airway pressure --at zero inspiratory flow on ventilator":                            '3006369' from B.OMOPSV
-code "Airway pressure by Airway pressure monitor --at zero inspiratory flow on ventilator": '3012810' from B.OMOPSV
-code "Dynamic plateau pressure":                                                            '21490565' from B.OMOPSV
-code "Pressure.plateau Respiratory system airway":                                          '36304439' from B.OMOPSV
-code "Pressure.plateau Respiratory system airway --on ventilator":                          '36303946' from B.OMOPSV
-
-concept "Plateau Pressure Measurement": {
-  "Airway plateau pressure",
-  "Airway pressure --at zero inspiratory flow on ventilator",
-  "Airway pressure by Airway pressure monitor --at zero inspiratory flow on ventilator",
-  "Dynamic plateau pressure",
-  "Pressure.plateau Respiratory system airway",
-  "Pressure.plateau Respiratory system airway --on ventilator"
-}
 
 // PEEP Tables
 
@@ -122,13 +67,13 @@ context Patient
 // Sorted in reverse chronological order for "Last Observation Carried
 // Forward" (LOCF) logic below.
 define "PaO2 Measurements":
-  [Measurement: "PaO2 Measurement"] m
+  [Measurement: OxygenPartialPressureInArterialBlood."Oxygen partial pressure in arterial blood"] m
     where U.EnsureQuantityWithUnit('PaO2 measurement', m, 'mm[Hg]') is not null
     return all m
     sort by measurementDatetime desc
 
 define "FiO2 Measurements":
-  [Measurement: "FiO2 Measurement"] m
+  [Measurement: FractionOfInspiredOxygenFiO2."Fraction of inspired oxygen (FiO2)"] m
     where (1) _
             let quantity: U.EnsureQuantity('FiO2 measurement', m)
               // Make sure that other dimensionless units don't slip through.
@@ -150,7 +95,7 @@ define "FiO2 Measurements":
     sort by measurementDatetime desc
 
 define "PaO2/FiO2 (Horowitz index) Measurements":
-  [Measurement: "PaO2/FiO2 (Horowitz index) Measurement"] m
+  [Measurement: HorowitzIndexPaO2FiO2."Horowitz index (PaO2/FiO2)"] m
     where U.EnsureQuantityWithUnit('Horowitz index', m, 'mm[Hg]') is not null
     return all m
     sort by measurementDatetime desc
@@ -159,71 +104,31 @@ define "PaO2/FiO2 (Horowitz index) Measurements":
 // measurements dictate the timing and the other measurements are carried
 // forward to align with the PEEP measurements.
 define "PEEP Measurements":
-  [Measurement: "PEEP Measurement"] m
+  [Measurement: PEEPConcept."PEEP Concept"] m
+    where U.EnsureQuantityWithUnit('PEEP Measurement', m, 'cm[H2O]') is not null
     return all m
     sort by measurementDatetime
-
-define "PEEP Observations":
-  [Observation: "PEEP Observation"] o
-    return all o
-    sort by observationDatetime
-
-define "Ordered PEEP Data":
-  (Flatten({
-    "PEEP Measurements" m
-      let quantity: U.EnsureQuantityWithUnit('PEEP Measurement', m, 'cm[H2O]')
-        where quantity is not null
-        return all { concept:  m.measurementConcept,
-                     datetime: convert m to DateTime,
-                     quantity: quantity },
-    "PEEP Observations" o
-      let quantity: U.EnsureQuantityWithUnit('PEEP Observation', o, 'cm[H2O]')
-        where quantity is not null
-        return all { concept:  o.observationConcept,
-                     datetime: convert o to DateTime,
-                     quantity: quantity }
-  })) d
-    return all d
-    sort by datetime
-
-define function "PEEP Concept Priority"(omopConcept OMOP.Concept):
-  // Preference order for different kinds of PEEP measurements and
-  // observations, concepts with lower number are preferred over concepts with
-  // higher numbers.
-  (1) _
-    let systemCode: convert omopConcept to System.Code
-      return case systemCode
-               when "Total PEEP Respiratory system"                       then 1
-               when "Positive end expiratory pressure setting"            then 2
-               when "Positive end expiratory pressure"                    then 3
-               when "Positive end expiratory pressure setting Ventilator" then 4
-               else                                                            null
-             end
 
 define "PEEP Data":
   // Iterate through "Ordered PEEP Data" which is ordered according to
   // measurement/observation time and identify items with identical times. For
   // those, keep only the item with the lower priority number.
   (1) _
-    let result: ("Ordered PEEP Data") d aggregate r
+    let result: ("PEEP Measurements") d aggregate r
                      starting ({ previous: null,
                                  result:   {} }
-                               as Tuple{previous Tuple{concept  OMOP.Concept,
-                                                       datetime DateTime,
-                                                       quantity Quantity},
-                                        result   List<Tuple{concept  OMOP.Concept,
-                                                            datetime DateTime,
-                                                            quantity Quantity}>}):
+                               as Tuple{previous Measurement,
+                                        result   List<Measurement>}):
                   case
                     // Data items generated at different times or no previous
                     // data item.
                     when    r.previous is null
-                         or not (r.previous.datetime = d.datetime) then
+                         or not ((convert r.previous to DateTime) = (convert d to DateTime)) then
                       { previous: d, result: Flatten({ r.result, {r.previous } }) }
                     // "New" item has lower priority number -> use "new" item
                     // by replacing old item.
-                    when   "PEEP Concept Priority"(d.concept)
-                         < "PEEP Concept Priority"(r.previous.concept) then
+                    when   PEEPConcept."PEEP Concept Priority"(d.measurementConcept)
+                         < PEEPConcept."PEEP Concept Priority"(r.previous.measurementConcept) then
                       { previous: d, result: r.result }
                     // "Old" item has lower (or equal) priority number -> use
                     // "old" item by ignoring new item.
@@ -237,17 +142,17 @@ define "PEEP Data":
                result.result
 
 define "Plateau Pressure Measurements":
-  [Measurement: "Plateau Pressure Measurement"] m
+  [Measurement: PlateauPressurePplat."Plateau pressure (Pplat)"] m
     return all m
     sort by measurementDatetime desc
 
 define "Ventilation Procedures":
-  [ProcedureOccurrence: "Invasive Ventilation Procedure"] p
+  [ProcedureOccurrence: "InvasiveMechanicalVentilation"."Invasive mechanical ventilation"] p
     where U.CheckDateTimeInterval(p)
     return all p
 
 define "ARDS Conditions":
-  [ConditionOccurrence: "ARDS Condition"] c
+  [ConditionOccurrence: AcuteRespiratoryDistressSyndromeARDS."Acute respiratory distress syndrome (ARDS)"] c
     where U.CheckDateTimeInterval(c)
     return all c
 
@@ -315,7 +220,7 @@ define "Usable Tidal Volume Measurements":
   // measurements.  We Do not retrieve measurements according to the "Tidal
   // volume per body weight (Vt/kg)" concept set since such measurements are
   // uncommon and would require scaling with the (actual) body weight.
-  [Measurement: TidalVolumeMeasurements."Tidal Volume Measurements"] m
+  [Measurement: TidalVolumeVt."Tidal volume (Vt)"] m
     // TODO(moringenj): include the measurement in the message once we have ToString for Measurement
     where U.EnsureQuantityWithUnit('Tidal volume measurement', m, 'mL') is not null
     return all m
@@ -452,12 +357,10 @@ define function "Effective Plateau Pressure"(peepTime DateTime):
              else
                null
 
-define function "Is Conforming PEEP"(peepMeasurement Tuple{concept  OMOP.Concept,
-                                                           datetime DateTime,
-                                                           quantity Quantity}):
+define function "Is Conforming PEEP"(peepMeasurement Measurement):
   (1) _
-    let peepQuantity:       peepMeasurement.quantity,
-        peepTime:           peepMeasurement.datetime,
+    let peepQuantity:       convert peepMeasurement to Quantity,
+        peepTime:           convert peepMeasurement to DateTime,
         tidalVolume:        "Tidal Volume LOCF"(peepTime),
         plateauPressure:    "Effective Plateau Pressure"(peepTime),
         pressureDifference: plateauPressure - peepQuantity,
@@ -499,11 +402,11 @@ define "Visit Results":
     let visitInterval:               visitWithPeriods.visit,
         inInitialPopulationForVisit: "Is in Initial Population"(visitInterval),
         measurementsInVisit:         ("PEEP Data") d
-                                       where d.datetime in visitInterval
+                                       where (convert d to DateTime) in visitInterval
                                        return all d
       return all (visitWithPeriods.fullyContainedPeriods) period
                    let measurementsInPeriod: (measurementsInVisit) m
-                                               where m.datetime in period
+                                               where (convert m to DateTime) in period
                                                return all m,
                        goodMeasurements:     (measurementsInPeriod) m
                                                where "Is Conforming PEEP"(m)

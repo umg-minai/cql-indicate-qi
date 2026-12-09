@@ -1,38 +1,38 @@
-// This file has been generated automatically from
-// commit ed47895b904941be91a0e959eb4a58af9bb763cc of
-// https://github.com/indicate-eu/data-dictionary
+// This file has been generated automatically.
+// generated.yaml says by which tool version and from which data dictionary commit.
+//
 // Concept set(s)
-// * Acenocoumarol (1 direct entries) [modified 2026-04-09]
-// * Apixaban (1 direct entries) [modified 2026-04-09]
-// * Argatroban (1 direct entries) [modified 2026-04-09]
-// * Bemiparin (1 direct entries) [modified 2026-04-09]
-// * Betrixaban (1 direct entries) [modified 2026-04-09]
-// * Bivalirudin (1 direct entries) [modified 2026-04-09]
-// * Certoparin (1 direct entries) [modified 2026-04-09]
-// * Clorindione (1 direct entries) [modified 2026-04-09]
-// * Dabigatran Etexilate (1 direct entries) [modified 2026-04-09]
-// * Dalteparin (1 direct entries) [modified 2026-04-09]
-// * Danaparoid (1 direct entries) [modified 2026-04-09]
-// * Desirudin (1 direct entries) [modified 2026-04-09]
-// * Dicumarol (1 direct entries) [modified 2026-04-09]
-// * Edoxaban (1 direct entries) [modified 2026-04-09]
-// * Enoxaparin (1 direct entries) [modified 2026-04-09]
-// * Fluindione (1 direct entries) [modified 2026-04-09]
-// * Fondaparinux (1 direct entries) [modified 2026-04-09]
-// * Heparin (2 direct entries) [modified 2026-10-20]
-// * Lepirudin (1 direct entries) [modified 2026-04-09]
-// * Melagatran (1 direct entries) [modified 2026-04-09]
-// * Nadroparin (1 direct entries) [modified 2026-04-09]
-// * Parnaparin (1 direct entries) [modified 2026-04-09]
-// * Phenindione (1 direct entries) [modified 2026-04-09]
-// * Phenprocoumon (1 direct entries) [modified 2026-04-09]
-// * Reviparin (1 direct entries) [modified 2026-04-09]
-// * Rivaroxaban (1 direct entries) [modified 2026-04-09]
-// * Sulodexide (1 direct entries) [modified 2026-04-09]
-// * Tinzaparin (1 direct entries) [modified 2026-04-09]
-// * Tioclomarol (1 direct entries) [modified 2026-04-09]
-// * Warfarin (1 direct entries) [modified 2026-04-09]
-// * Ximelagatran (1 direct entries) [modified 2026-04-09]
+// * Acenocoumarol, version 1.0.1 (1 direct entries) [modified 2026-11-14]
+// * Apixaban, version 1.0.1 (1 direct entries) [modified 2026-11-14]
+// * Argatroban, version 1.0.1 (1 direct entries) [modified 2026-11-14]
+// * Bemiparin, version 1.0.1 (1 direct entries) [modified 2026-11-14]
+// * Betrixaban, version 1.0.1 (1 direct entries) [modified 2026-11-14]
+// * Bivalirudin, version 1.0.1 (1 direct entries) [modified 2026-11-14]
+// * Certoparin, version 1.0.1 (1 direct entries) [modified 2026-11-14]
+// * Clorindione, version 1.0.1 (1 direct entries) [modified 2026-11-14]
+// * Dabigatran Etexilate, version 1.0.1 (1 direct entries) [modified 2026-11-14]
+// * Dalteparin, version 1.0.1 (1 direct entries) [modified 2026-11-14]
+// * Danaparoid, version 1.0.1 (1 direct entries) [modified 2026-11-14]
+// * Desirudin, version 1.0.1 (1 direct entries) [modified 2026-11-14]
+// * Dicumarol, version 1.0.1 (1 direct entries) [modified 2026-11-14]
+// * Edoxaban, version 1.0.1 (1 direct entries) [modified 2026-11-14]
+// * Enoxaparin, version 1.0.1 (1 direct entries) [modified 2026-11-14]
+// * Fluindione, version 1.0.1 (1 direct entries) [modified 2026-11-14]
+// * Fondaparinux, version 1.0.1 (1 direct entries) [modified 2026-11-14]
+// * Heparin, version 1.0.2 (2 direct entries) [modified 2026-11-14]
+// * Lepirudin, version 1.0.1 (1 direct entries) [modified 2026-11-14]
+// * Melagatran, version 1.0.1 (1 direct entries) [modified 2026-11-14]
+// * Nadroparin, version 1.0.1 (1 direct entries) [modified 2026-11-14]
+// * Parnaparin, version 1.0.1 (1 direct entries) [modified 2026-11-14]
+// * Phenindione, version 1.0.1 (1 direct entries) [modified 2026-11-14]
+// * Phenprocoumon, version 1.0.1 (1 direct entries) [modified 2026-11-14]
+// * Reviparin, version 1.0.1 (1 direct entries) [modified 2026-11-14]
+// * Rivaroxaban, version 1.0.1 (1 direct entries) [modified 2026-11-14]
+// * Sulodexide, version 1.0.1 (1 direct entries) [modified 2026-11-14]
+// * Tinzaparin, version 1.0.1 (1 direct entries) [modified 2026-11-14]
+// * Tioclomarol, version 1.0.1 (1 direct entries) [modified 2026-11-14]
+// * Warfarin, version 1.0.1 (1 direct entries) [modified 2026-11-14]
+// * Ximelagatran, version 1.0.1 (1 direct entries) [modified 2026-11-14]
 
 // Do not edit
 
@@ -40,70 +40,70 @@ library "AnticoagulationDrugs"
 
 include IndicateQiBase called B
 
-code "acenocoumarol":        '19024063' from B."OMOPSV Hierarchy"
-code "apixaban":             '43013024' from B."OMOPSV Hierarchy"
-code "argatroban":           '1322207' from B."OMOPSV Hierarchy"
-code "bemiparin":            '19069137' from B."OMOPSV Hierarchy"
-code "betrixaban":           '1592988' from B."OMOPSV Hierarchy"
-code "bivalirudin":          '19084670' from B."OMOPSV Hierarchy"
-code "certoparin":           '19016072' from B."OMOPSV Hierarchy"
-code "Clorindione":          '40798763' from B."OMOPSV Hierarchy"
-code "dabigatran etexilate": '40228152' from B."OMOPSV Hierarchy"
-code "dalteparin":           '1301065' from B."OMOPSV Hierarchy"
-code "danaparoid":           '19026343' from B."OMOPSV Hierarchy"
-code "desirudin":            '19011712' from B."OMOPSV Hierarchy"
-code "dicumarol":            '1325124' from B."OMOPSV Hierarchy"
-code "edoxaban":             '45892847' from B."OMOPSV Hierarchy"
-code "enoxaparin":           '1301025' from B."OMOPSV Hierarchy"
-code "fluindione":           '19113013' from B."OMOPSV Hierarchy"
-code "fondaparinux":         '1315865' from B."OMOPSV Hierarchy"
-code "heparin":              '1367571' from B."OMOPSV Hierarchy"
-code "Heparin Sodium":       '35884360' from B."OMOPSV Hierarchy"
-code "lepirudin":            '19092139' from B."OMOPSV Hierarchy"
-code "Melagatran":           '40798953' from B."OMOPSV Hierarchy"
-code "nadroparin":           '19001014' from B."OMOPSV Hierarchy"
-code "parnaparin":           '19008276' from B."OMOPSV Hierarchy"
-code "phenindione":          '19033934' from B."OMOPSV Hierarchy"
-code "phenprocoumon":        '19035344' from B."OMOPSV Hierarchy"
-code "reviparin":            '19129274' from B."OMOPSV Hierarchy"
-code "rivaroxaban":          '40241331' from B."OMOPSV Hierarchy"
-code "sulodexide":           '43009029' from B."OMOPSV Hierarchy"
-code "tinzaparin":           '1308473' from B."OMOPSV Hierarchy"
-code "tioclomarol":          '19018364' from B."OMOPSV Hierarchy"
-code "warfarin":             '1310149' from B."OMOPSV Hierarchy"
-code "Ximelagatran":         '40799186' from B."OMOPSV Hierarchy"
+code "acenocoumarol (RxNorm)":            '19024063' from B."OMOPSV Hierarchy"
+code "apixaban (RxNorm)":                 '43013024' from B."OMOPSV Hierarchy"
+code "argatroban (RxNorm)":               '1322207' from B."OMOPSV Hierarchy"
+code "bemiparin (RxNorm)":                '19069137' from B."OMOPSV Hierarchy"
+code "betrixaban (RxNorm)":               '1592988' from B."OMOPSV Hierarchy"
+code "bivalirudin (RxNorm)":              '19084670' from B."OMOPSV Hierarchy"
+code "certoparin (RxNorm)":               '19016072' from B."OMOPSV Hierarchy"
+code "Clorindione (RxNorm Extension)":    '40798763' from B."OMOPSV Hierarchy"
+code "dabigatran etexilate (RxNorm)":     '40228152' from B."OMOPSV Hierarchy"
+code "dalteparin (RxNorm)":               '1301065' from B."OMOPSV Hierarchy"
+code "danaparoid (RxNorm)":               '19026343' from B."OMOPSV Hierarchy"
+code "desirudin (RxNorm)":                '19011712' from B."OMOPSV Hierarchy"
+code "dicumarol (RxNorm)":                '1325124' from B."OMOPSV Hierarchy"
+code "edoxaban (RxNorm)":                 '45892847' from B."OMOPSV Hierarchy"
+code "enoxaparin (RxNorm)":               '1301025' from B."OMOPSV Hierarchy"
+code "fluindione (RxNorm)":               '19113013' from B."OMOPSV Hierarchy"
+code "fondaparinux (RxNorm)":             '1315865' from B."OMOPSV Hierarchy"
+code "heparin (RxNorm)":                  '1367571' from B."OMOPSV Hierarchy"
+code "Heparin Sodium (RxNorm Extension)": '35884360' from B."OMOPSV Hierarchy"
+code "lepirudin (RxNorm)":                '19092139' from B."OMOPSV Hierarchy"
+code "Melagatran (RxNorm Extension)":     '40798953' from B."OMOPSV Hierarchy"
+code "nadroparin (RxNorm)":               '19001014' from B."OMOPSV Hierarchy"
+code "parnaparin (RxNorm)":               '19008276' from B."OMOPSV Hierarchy"
+code "phenindione (RxNorm)":              '19033934' from B."OMOPSV Hierarchy"
+code "phenprocoumon (RxNorm)":            '19035344' from B."OMOPSV Hierarchy"
+code "reviparin (RxNorm)":                '19129274' from B."OMOPSV Hierarchy"
+code "rivaroxaban (RxNorm)":              '40241331' from B."OMOPSV Hierarchy"
+code "sulodexide (RxNorm Extension)":     '43009029' from B."OMOPSV Hierarchy"
+code "tinzaparin (RxNorm)":               '1308473' from B."OMOPSV Hierarchy"
+code "tioclomarol (RxNorm)":              '19018364' from B."OMOPSV Hierarchy"
+code "warfarin (RxNorm)":                 '1310149' from B."OMOPSV Hierarchy"
+code "Ximelagatran (RxNorm Extension)":   '40799186' from B."OMOPSV Hierarchy"
 
 concept "Anticoagulation Drugs": {
-  "acenocoumarol",
-  "apixaban",
-  "argatroban",
-  "bemiparin",
-  "betrixaban",
-  "bivalirudin",
-  "certoparin",
-  "Clorindione",
-  "dabigatran etexilate",
-  "dalteparin",
-  "danaparoid",
-  "desirudin",
-  "dicumarol",
-  "edoxaban",
-  "enoxaparin",
-  "fluindione",
-  "fondaparinux",
-  "heparin",
-  "Heparin Sodium",
-  "lepirudin",
-  "Melagatran",
-  "nadroparin",
-  "parnaparin",
-  "phenindione",
-  "phenprocoumon",
-  "reviparin",
-  "rivaroxaban",
-  "sulodexide",
-  "tinzaparin",
-  "tioclomarol",
-  "warfarin",
-  "Ximelagatran"
+  "acenocoumarol (RxNorm)",
+  "apixaban (RxNorm)",
+  "argatroban (RxNorm)",
+  "bemiparin (RxNorm)",
+  "betrixaban (RxNorm)",
+  "bivalirudin (RxNorm)",
+  "certoparin (RxNorm)",
+  "Clorindione (RxNorm Extension)",
+  "dabigatran etexilate (RxNorm)",
+  "dalteparin (RxNorm)",
+  "danaparoid (RxNorm)",
+  "desirudin (RxNorm)",
+  "dicumarol (RxNorm)",
+  "edoxaban (RxNorm)",
+  "enoxaparin (RxNorm)",
+  "fluindione (RxNorm)",
+  "fondaparinux (RxNorm)",
+  "heparin (RxNorm)",
+  "Heparin Sodium (RxNorm Extension)",
+  "lepirudin (RxNorm)",
+  "Melagatran (RxNorm Extension)",
+  "nadroparin (RxNorm)",
+  "parnaparin (RxNorm)",
+  "phenindione (RxNorm)",
+  "phenprocoumon (RxNorm)",
+  "reviparin (RxNorm)",
+  "rivaroxaban (RxNorm)",
+  "sulodexide (RxNorm Extension)",
+  "tinzaparin (RxNorm)",
+  "tioclomarol (RxNorm)",
+  "warfarin (RxNorm)",
+  "Ximelagatran (RxNorm Extension)"
 }

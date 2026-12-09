@@ -1,8 +1,8 @@
-// This file has been generated automatically from
-// commit ed47895b904941be91a0e959eb4a58af9bb763cc of
-// https://github.com/indicate-eu/data-dictionary
+// This file has been generated automatically.
+// generated.yaml says by which tool version and from which data dictionary commit.
+//
 // Concept set(s)
-// * Trial of spontaneous breathing (1 direct entries) [modified 2026-02-12]
+// * Trial of spontaneous breathing, version 1.0.0 (1 direct entries) [modified 2026-02-12]
 
 // Do not edit
 
@@ -10,8 +10,8 @@ library "TrialOfSpontaneousBreathing"
 
 include IndicateQiBase called B
 
-code "Trial of spontaneous breathing": '4308797' from B.OMOPSV
+code "Trial of spontaneous breathing (SNOMED)": '4308797' from B.OMOPSV
 
-concept "Trial Of Spontaneous Breathing": {
-  "Trial of spontaneous breathing"
+concept "Trial of spontaneous breathing": {
+  "Trial of spontaneous breathing (SNOMED)"
 }

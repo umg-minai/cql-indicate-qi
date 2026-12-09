@@ -12,52 +12,28 @@ using OMOP version 'v5.4'
 
 include OMOPHelpers
 
-include IndicateQiBase     called B
 include IndicateQiElements called E
 
 include TimePeriods called T
 
-code "Advance Care Plan Agreed": '36685263' from B.OMOPSV
-
-code "Consultation with Patient":              '37164964' from B.OMOPSV
-code "Face to Face Consultation with Patient": '37168078' from B.OMOPSV
-code "New Patient Consultation":               '4089048'  from B.OMOPSV
-
-concept "Consultation with Patient Observation": {
-  "Consultation with Patient",
-  "Face to Face Consultation with Patient",
-  "New Patient Consultation"
-}
-
-code "Discussion about Care Plan with Family": '4247376' from B.OMOPSV
-
-code "Patient Has Designated a Decision-Maker": '45877806' from B.OMOPSV
-code "Active Healthcare Surrogate":             '762209'   from B.OMOPSV
-
-concept "Decision Authority Documented": {
-  "Patient Has Designated a Decision-Maker",
-  "Active Healthcare Surrogate"
-}
+include AdvanceCarePlanAgreed
+include ConsultationWithPatient
+include SurrogateDecisionMakerDocumented
 
 context Patient
 
 define "Advance Care Plan Agreed Observations":
-  [Observation: "Advance Care Plan Agreed"] o
+  [Observation: AdvanceCarePlanAgreed."Advance care plan agreed"] o
     return all o
     sort by observationDatetime
 
 define "Consultation with Patient Observations":
-  [Observation: "Consultation with Patient Observation"] o
-    return all o
-    sort by observationDatetime
-
-define "Discussion about Care Plan with Family Observations":
-  [Observation: "Discussion about Care Plan with Family"] o
+  [Observation: ConsultationWithPatient."Consultation with patient"] o
     return all o
     sort by observationDatetime
 
 define "Decision Authority Documented Observations":
-  [Observation: "Decision Authority Documented"] o
+  [Observation: SurrogateDecisionMakerDocumented."Surrogate decision maker documented"] o
     return all o
     sort by observationDatetime
 
@@ -71,10 +47,8 @@ define function "Number of Satisfied Criteria in Period"(startTime DateTime):
                  1
                else
                  0
-             + if (   Exists("Consultation with Patient Observations" o
-                               where o in "First 72 hours")
-                   or Exists("Discussion about Care Plan with Family Observations" o
-                               where o in "First 72 hours")) then
+             + if Exists("Consultation with Patient Observations" o
+                           where o in "First 72 hours") then
                  1
                else
                  0

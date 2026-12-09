@@ -19,26 +19,16 @@ include IndicateQiElements  called E
 include Intervals   called I
 include TimePeriods called T
 
+include InvasiveMechanicalVentilation
+include TrialOfSpontaneousBreathing
+include Extubation
+
 include IntubatedPeriods
-
-code "Invasive Ventilation Procedure": '37158404' from B.OMOPSV
-
-concept "Ventilation Procedure": {
-  "Invasive Ventilation Procedure"
-}
-
-code "Trial of Spontaneous Breathing Procedure": '4308797' from B.OMOPSV
-
-concept "Trial of Spontaneous Breathing": {
-  "Trial of Spontaneous Breathing Procedure"
-}
-
-code "Inadvertent Extubation Event": '4231838' from B.OMOPSV
 
 context Patient
 
 define "Ventilation Procedures":
-  [ProcedureOccurrence: "Ventilation Procedure"] p
+  [ProcedureOccurrence: InvasiveMechanicalVentilation."Invasive mechanical ventilation"] p
     let i: U.EnsureDateTimeInterval(p)
       where i is not null and i overlaps B."Review Period"
       return all p
@@ -47,14 +37,14 @@ define "Ventilation Periods":
   "Ventilation Procedures" p return all convert p to Interval<DateTime>
 
 define "Trial of Spontaneous Breathing Procedures":
-  [ProcedureOccurrence: "Trial of Spontaneous Breathing"] p
+  [ProcedureOccurrence: TrialOfSpontaneousBreathing."Trial of spontaneous breathing"] p
     let i: U.EnsureDateTimeInterval(p)
       where i is not null and i overlaps B."Review Period"
       return all p
       sort by procedureDatetime
 
 define "Inadvertent Extubation Events":
-  [Observation: "Inadvertent Extubation Event"] o
+  [Observation: Extubation."Extubation (Observation)"] o
     where o during B."Review Period"
     return all o
     sort by observationDatetime

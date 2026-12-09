@@ -15,67 +15,26 @@ using OMOP version 'v5.4'
 
 include OMOPHelpers
 
-include IndicateQiBase     called B
 include IndicateQiElements called E
 
 include TimePeriods called T
 
-// Pain Assessment
-
-code "Behavioral Pain Scale (Measurement)":     '2100000007' from B.OMOPSV
-code "Numeric Pain Rating Scale (Measurement)": '37151627'   from B.OMOPSV
-code "Visual Analog Pain Scale (Measurement)":  '4165600'    from B.OMOPSV
-
-concept "Pain Assessment Measurement": {
-  "Behavioral Pain Scale (Measurement)",
-  "Numeric Pain Rating Scale (Measurement)",
-  "Visual Analog Pain Scale (Measurement)"
-}
-
-// Sedation Assessment
-
-code "Richmond Agitation Sedation Scale (Measurement)": '1447532'  from B.OMOPSV
-code "Ramsay Sedation Scale (Measurement)":             '4105091'  from B.OMOPSV
-
-concept "Sedation Assessment Measurement": {
-  "Richmond Agitation Sedation Scale (Measurement)",
-  "Ramsay Sedation Scale (Measurement)"
-}
-
-// Delirium Assessment
-
-code "3-minute Diagnostic Interview for CAM-defined Delirium (3D-CAM)":   '2100000000' from B.OMOPSV
-code "4AT - 4 A's Test":                                                  '3662219'    from B.OMOPSV
-code "Confusion Assessment Method for the Intensive Care Unit (CAM-ICU)": '2100000001' from B.OMOPSV
-code "Delirium Detection Score (DDS)":                                    '2100000002' from B.OMOPSV
-code "Delirium Observation Screening (DOS) scale":                        '2100000004' from B.OMOPSV
-code "Delirium Rating Scale-revised-98 (DRS-R-98)":                       '2100000006' from B.OMOPSV
-code "Intensive Care Delirium Screening Checklist (ICDSC)":               '1447893'    from B.OMOPSV
-code "Nursing Delirium Screening Scale (Nu-DESC)":                        '2100000005' from B.OMOPSV
-
-concept "Delirium Assessment Measurement": {
-  "3-minute Diagnostic Interview for CAM-defined Delirium (3D-CAM)",
-  "4AT - 4 A's Test",
-  "Confusion Assessment Method for the Intensive Care Unit (CAM-ICU)",
-  "Delirium Detection Score (DDS)",
-  "Delirium Observation Screening (DOS) scale",
-  "Delirium Rating Scale-revised-98 (DRS-R-98)",
-  "Intensive Care Delirium Screening Checklist (ICDSC)",
-  "Nursing Delirium Screening Scale (Nu-DESC)"
-}
+include PainAssessment
+include SedationAssessment
+include DeliriumAssessment
 
 context Patient
 
 define "Pain Assessment Measurements":
-  [Measurement: "Pain Assessment Measurement"] m
+  [Measurement: PainAssessment."Pain assessment"] m
     return all m sort by measurementDatetime
 
 define "Sedation Assessment Measurements":
-  [Measurement: "Sedation Assessment Measurement"] m
+  [Measurement: SedationAssessment."Sedation assessment"] m
     return all m sort by measurementDatetime
 
 define "Delirium Assessment Measurements":
-  [Measurement: "Delirium Assessment Measurement"] m
+  [Measurement: DeliriumAssessment."Delirium assessment"] m
     return all m sort by measurementDatetime
 
 // Assessments

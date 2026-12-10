@@ -1,11 +1,11 @@
 # Generated file, do not edit.
 generated:
   project_id: 5
-  tool_version: efd539abc542d37edc48927ad4c1c03ddea42ec7
+  tool_version: 4aacf09ce475d7ea2beaedf44a9d447cb732734a
   tool_uncommitted_changes: false
   generated_on: 2026-12-10
   data_dictionary:
-    repository: /home/jan/code/indicate/data-dictionary
+    repository: https://github.com/umg-minai/data-dictionary
     branch: umg/insulin-regular-isophane-lispro
     commit: d8b6b2ad1399431a5473a263cf1d49fb41c0a9c6
     commit_date: '2026-12-08T16:16:22+01:00'

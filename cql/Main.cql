@@ -31,13 +31,13 @@ define function ToObservation(
   ):
   if Exists((result.periods) p where p.qi is not null) then
     (result.periods) p
-      where p.qi is not null
+      //where p.qi is not null
       return all OMOP.Observation{
         observationConceptId:   indicatorConceptId,
         observationTypeConcept: NoMatchingConcept,
         observationDatetime:    start of p.period,
         observationDate:        date from start of p.period,
-        person:                 null, // result.patient.personId,
+        person:                 result.patient,
         valueAsNumber:          p.qi
       }
   else

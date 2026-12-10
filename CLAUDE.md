@@ -28,6 +28,15 @@
 - Separate newly introduced or worsened issues from unrelated existing defects.
   Distinguish implementation errors, unclear specifications, and clinical
   questions. Do not claim equivalence where source material is missing.
+- Some of the CQL code is generated. Information about the input
+  artifacts can be found in `cql/generated.yaml`.
+  - For the data dictionary, the used repository, branch and, commit
+    are recorded and should refer to a public repository in the
+    umg-minai or indicate-eu organizations.
+  - For the terminology generator tool, only the tool version is
+    recorded in the form of a commit hash and an indicator for
+    uncommitted changes. The commit hash can be checked against the
+    umg-minai/indicate-terminology-generator repository.
 
 ### Make every comment a clear change request
 
@@ -37,10 +46,10 @@
 - Use a short imperative title followed by the failing behavior, its practical
   consequence, and the required correction. Keep the explanation compact;
   include an input or timing example only when it demonstrates the defect.
-- Report only observations that identify a necessary correction or clarification. 
-  State explicitly what needs to change and why. Omit descriptions of correct or 
-  intended behavior. If the PR was meant to change selection, identify the unmet 
-  requirement, show why the current CQL still fails it, and request the necessary 
+- Report only observations that identify a necessary correction or clarification.
+  State explicitly what needs to change and why. Omit descriptions of correct or
+  intended behavior. If the PR was meant to change selection, identify the unmet
+  requirement, show why the current CQL still fails it, and request the necessary
   correction explicitly.
 - Link each finding to the affected CQL lines at the reviewed commit and to
   the precise definition, issue comment, or earlier PR decision it relies on.

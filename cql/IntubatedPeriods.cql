@@ -8,7 +8,7 @@ include IndicateQiBase      called B
 include IndicateQiUtilities called U
 include IndicateQiElements  called E
 
-include EndotrachealTube
+include IntubationTube
 include EndotrachealIntubation
 include Extubation
 
@@ -17,7 +17,7 @@ context Patient
 // Intubated via device exposure
 
 define "Intubation Tube Exposures":
-  [DeviceExposure: EndotrachealTube."Endotracheal tube"] e
+  [DeviceExposure: IntubationTube."Intubation tube"] e
     where U.CheckDateTimeInterval(e)
     return all e
     sort by deviceExposureStartDatetime

@@ -37,7 +37,7 @@ define function ToObservation(
         observationTypeConcept: NoMatchingConcept,
         observationDatetime:    start of p.period,
         observationDate:        date from start of p.period,
-        person:                 null, // result.patient.personId,
+        person:                 result.patient,
         valueAsNumber:          p.qi
       }
   else

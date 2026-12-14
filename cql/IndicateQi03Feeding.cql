@@ -42,12 +42,18 @@ define "Phosphate Measurements":
     sort by measurementDatetime desc
 
 define "Insulin Exposures":
-        ([DrugExposure: InsulinDrugs."Insulin Drugs"] d
-           where U.CheckDateTimeInterval(d)
-           return all d)
-  union ([DrugExposure: InsulinIngredients."Insulin Ingredients"] d
-           where U.CheckDateTimeInterval(d)
-           return all d)
+  Flatten({
+    // For drugs, only consider concepts that are proper descendants of
+    // the respective "root" concept. The root concepts themselves will
+    // be picked up by the next retrieve which targets ingredients.
+    [DrugExposure: InsulinDrugs."Insulin Drugs"] d
+      where     not (d.drugConcept ~ InsulinIngredients."Insulin Ingredients")
+            and U.CheckDateTimeInterval(d)
+      return all d,
+    [DrugExposure: InsulinIngredients."Insulin Ingredients"] d
+      where U.CheckDateTimeInterval(d)
+      return all d
+  })
 
 define "Energy Requirement Observations":
   // Unit should be cal/d but could be reported as just cal in some

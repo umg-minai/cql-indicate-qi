@@ -59,9 +59,20 @@ jobs:
 
       - name: Check CQL libraries
         run: |
+          echo "Checking Main.cql"
           java -jar cql-on-omop-*.jar --version
           if OUTPUT=$(java -jar cql-on-omop-*.jar terminology -I cql/ Main) ; then
             echo "${OUTPUT}" | jq '[ .[].id | tonumber] | sort | .[]'
+          else
+            echo "${OUTPUT}"
+            exit 1
+          fi
+
+          echo "Checking Debug.cql"
+          if OUTPUT=$(java -jar cql-on-omop-*.jar terminology -I cql/ Debug) ; then
+            # The purpose of this invocation is to produce an error if
+            # the JSON output is not well-formed.
+            echo "${OUTPUT}" | jq > /dev/null
           else
             echo "${OUTPUT}"
             exit 1

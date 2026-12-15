@@ -17,8 +17,15 @@ concurrency:
 
 jobs:
   review:
+    # Started by a person, or by the terminology app with its pull request of generated libraries
     if: >-
-      github.event.sender.type == 'User' &&
+      (
+        github.event.sender.type == 'User' ||
+        (
+          github.event_name == 'pull_request' &&
+          github.event.sender.login == 'umg-minai-terminology[bot]'
+        )
+      ) &&
       (
         github.event_name == 'pull_request' ||
         (
@@ -61,6 +68,8 @@ jobs:
         with:
           github_token: ${{ secrets.GITHUB_TOKEN }}
           claude_code_oauth_token: ${{ secrets.CLAUDE_CODE_OAUTH_TOKEN }}
+          # the action refuses a bot that is not named here
+          allowed_bots: umg-minai-terminology
           prompt: |
             Review PR ${{ github.repository }}/pull/${{ steps.pr.outputs.number }}.
             Head commit to review: ${{ steps.pr.outputs.head_sha }}.

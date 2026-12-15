@@ -31,7 +31,6 @@ define function "Insulin in mg to IU"(quantity Quantity):
 // * x [hp_X]  -> 0 [IU], not per volume
 // * x mg      -> y [IU], not per volume
 // * x mg/ml   -> y [IU],     per volume
-// * x mg/ml   -> y [IU],     per volume
 // * x [IU]    -> x [IU], not per volume
 // * x [IU]/ml -> y [IU],     per volume
 // * otherwise -> null
@@ -91,12 +90,21 @@ define function "Insulin Strength in IU"(drugStrength DrugStrength):
         quantityInIU: "Insulin Amount in IU"(quantity)
       return
       if quantityInIU is null then
-        U.SignalProblem('Unexpected unit in DrugStrength for ingredient '
+        U.SignalProblem('Unexpected data in DrugStrength for ingredient '
                         + drugStrength.ingredientConcept.conceptName
                         + ' of drug '
                         + drugStrength.drugConcept.conceptName
-                        + ': '
-                        + if quantity is null then 'null' else quantity.unit)
+                        + ':'
+                        + ' amountValue: '
+                        + Coalesce(ToString(drugStrength.amountValue), 'null')
+                        + ' numeratorValue: '
+                        + Coalesce(ToString(drugStrength.numeratorValue), 'null')
+                        + ' amountUnitConcept: '
+                        + (if drugStrength.amountUnitConcept is null then
+                             'null'
+                           else
+                             ToString(drugStrength.amountUnitConcept.conceptId)
+                             + ' "' + drugStrength.amountUnitConcept.conceptName + '"'))
           as Tuple{quantity Quantity, perVolume Boolean}
       else
         quantityInIU

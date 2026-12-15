@@ -86,7 +86,25 @@ define function "Insulin Amount in IU"(quantity Quantity):
 // whether the amount is per-volume.
 define function "Insulin Strength in IU"(drugStrength DrugStrength):
   (1) _
-    let quantity:     convert drugStrength to Quantity,
+    // In some cases, the DrugStrength record has neither amountValue
+    // nor numeratorValue. If the unit is [U] or [IU] (module conversion to
+    // upper case), assume a value of 1, so 1 [IU] overall (This quantity is
+    // multiplied by the quantity of the DrugExposure that is being processed).
+    let quantity:     if drugStrength.amountValue is null
+                         and drugStrength.numeratorValue is null
+                         and Upper(drugStrength.amountUnitConcept.conceptCode)
+                             in {'[U]', '[IU]'} then
+                        Quantity{
+                          value: 1,
+                          unit:  if Upper(drugStrength.amountUnitConcept.conceptCode)
+                                    = '[U]' then
+                                   '[IU]'
+                                 else
+                                   Upper(drugStrength.amountUnitConcept.conceptCode)
+                        }
+                      else
+                        // This converts [U] to [IU] if necessary.
+                        convert drugStrength to Quantity,
         quantityInIU: "Insulin Amount in IU"(quantity)
       return
       if quantityInIU is null then

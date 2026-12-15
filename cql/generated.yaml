@@ -1,14 +1,14 @@
 # Generated file, do not edit.
 generated:
   project_id: 5
-  tool_version: 92904dc8d0b73c4cdf466d051b31add9e6c18682
+  tool_version: 4b5430e37d70ad8c17d54a7ab7a88843d0a2149b
   tool_uncommitted_changes: false
-  generated_on: 2026-12-10
+  generated_on: 2026-12-15
   data_dictionary:
     repository: https://github.com/umg-minai/data-dictionary
-    branch: umg/insulin-regular-isophane-lispro
-    commit: d8b6b2ad1399431a5473a263cf1d49fb41c0a9c6
-    commit_date: '2026-12-08T16:16:22+01:00'
+    branch: umg/dev
+    commit: 7ac927ba37dcd1df02715690704ac381ccd45cd9
+    commit_date: '2026-12-15T10:17:45+01:00'
 files:
   AcuteRespiratoryDistressSyndromeARDS.cql:
     concept_sets:
@@ -149,6 +149,16 @@ files:
     - concept_set_id: 286
       version: 1.2.0
     sha256: d1eb691ab484ffd6d7313b942e98f4ac67f2634bd46c26906cf868fcf5cb2cd3
+  EnergyIntakePerAdministration.cql:
+    concept_sets:
+    - concept_set_id: 391
+      version: 1.0.0
+    sha256: 9b3311bdb0811306f2f182ca828db6c74865785f6beac265aaa67c8578125031
+  EnergyIntakePerHour.cql:
+    concept_sets:
+    - concept_set_id: 390
+      version: 1.0.0
+    sha256: 16aa85bcc6d8359dd1d5cf96d4c842f57a21a12538e1aeb39808687f58adeba6
   EnergyRequirementPer24Hours.cql:
     concept_sets:
     - concept_set_id: 287

@@ -24,6 +24,8 @@ include LocalTimeGermany called L
 include EnergyRequirementPer24Hours
 include ContraindicationToFeeding
 include EnergyIntakePer24Hours
+include EnergyIntakePerHour
+include EnergyIntakePerAdministration
 include CarbonDioxideProductionVCO2
 include RenalReplacementTherapyRRT
 include PhosphateInBlood
@@ -82,7 +84,21 @@ define "CO2 Production Rate Measurements":
     // avoids encoding special knowledge regarding AumcDB or the device.
     where (convert m to 'mL/min') is not null
 
-define "Calorie Intake Measurements":
+define "Energy Intake per Administration Measurements":
+  // Unit should be [k]cal, J, or some other compatible energy unit.
+  [Measurement: EnergyIntakePerAdministration."Energy intake per administration"] m
+    where U.EnsureQuantityWithUnit('Discrete energy intake', m, 'kcal') is not null
+          and m.measurementDatetime is not null // TODO(moringenj): error/warn about this?
+    return all m
+
+define "Energy Intake per 1 Hour Measurements":
+  // Unit should be [k]cal/h, J/h, some other compatible energy/time unit.
+  [Measurement: EnergyIntakePerHour."Energy intake per hour"]  m
+    where U.EnsureQuantityWithUnit('Discrete energy intake per 1 hour', m, 'kcal/h') is not null
+          and m.measurementDatetime is not null // TODO(moringenj): error/warn about this?
+    return all m
+
+define "Energy Intake per Day Measurements":
   // Unit should be cal/d but could be reported as just cal in some
   // cases.  The function "Maybe Rewrite Calorie Unit" unifies both cases
   // to cal/d.
@@ -229,10 +245,10 @@ define function "Median CO2 Production Rate in Period"(period Interval<DateTime>
            where (convert m to DateTime) in period
            return all convert m to Quantity)
 
-define function "Calorie Intake in Period"(period Interval<DateTime>):
+define function "Energy Intake per Day in Period"(period Interval<DateTime>):
   // There should be exactly one such measurement in each 24-hour period.
   (1) _
-    let measurements:    "Calorie Intake Measurements" m
+    let measurements:    "Energy Intake per Day Measurements" m
                            where m in period
                            return all m,
         measurement:     case Count(measurements)
@@ -251,6 +267,53 @@ define function "Calorie Intake in Period"(period Interval<DateTime>):
         quantity:        convert measurement to Quantity,
         measurementTime: convert measurement to DateTime
       return "Maybe Rewrite Calorie Unit"(quantity, measurementTime)
+
+define function "Discrete Energy Intake in Period"(period Interval<DateTime>):
+  // Return null if no discrete energy intake measurements are recorded within
+  // PERIOD. Otherwise, sum up the energies of the individual measurements.
+  (1) _
+    let "summedEnergy1": ("Energy Intake per 1 Hour Measurements") m
+                           aggregate r starting (null as Quantity):
+                             if m in period then
+                               (1) __
+                                 // This conversion cannot fail because it has
+                                 // been checked as part of the retrieve.
+                                 let quantity: convert
+                                               ((convert m to Quantity) * 1 'h')
+                                               to 'kcal'
+                                   return if r is null then
+                                            quantity
+                                          else
+                                            r + quantity
+                             else
+                               r,
+        "summedEnergy2": ("Energy Intake per Administration Measurements") m
+                           aggregate r starting ("summedEnergy1"):
+                             if m in period then
+                               (1) __
+                                 // This conversion cannot fail because it has
+                                 // been checked as part of the retrieve.
+                                 let quantity: convert
+                                               (convert m to Quantity)
+                                               to 'kcal'
+                                   return if r is null then
+                                            quantity
+                                          else
+                                            r + quantity
+                             else
+                               r
+      return if "summedEnergy2" is null then
+               null
+             else
+               Quantity{value: "summedEnergy2".value, unit: 'kcal/d'}
+
+define function "Energy Intake in Period"(period Interval<DateTime>):
+  // If there is a measurement for the 24-hour total energy intake within
+  // PERIOD, use that measurement. Otherwise fall back to the summed-up
+  // discrete energy intake measurements. The latter can also be null if there
+  // are no recorded discrete energy intakes within PERIOD.
+  Coalesce("Energy Intake per Day in Period"(period),
+           "Discrete Energy Intake in Period"(period))
 
 define function "Renal Replacement Therapy Procedure in Period"(period Interval<DateTime>):
   Exists("Renal Replacement Therapy Procedures" p
@@ -408,7 +471,7 @@ define function "24-hour Periods with Results"(periods List<Interval<DateTime>>)
                                     }):
     (1) _
       // In the following, if target is null (which is the case when
-      // dayOfVisit is 0), result is true.  If "Calorie Intake in
+      // dayOfVisit is 0), result is true.  If "Energy Intake in
       // Period"(p) is null, result is also null and then the results
       // property of the accumulator is left unchanged so the period
       // not counted as "good".
@@ -418,7 +481,7 @@ define function "24-hour Periods with Results"(periods List<Interval<DateTime>>)
                     p,
                     r.dayOfVisit
                   ),
-          actual: "Calorie Intake in Period"(p),
+          actual: "Energy Intake in Period"(p),
           result: if target is null then
                     false
                   else
@@ -433,7 +496,7 @@ define function "24-hour Periods with Results"(periods List<Interval<DateTime>>)
                                    r.results
                }
 
-define function "24-hour Periods with appropriate Calorie Intake"(periods List<Interval<DateTime>>):
+define function "24-hour Periods with appropriate Energy Intake"(periods List<Interval<DateTime>>):
   "24-hour Periods with Results"(periods).results
 
 // Quality Indicator
@@ -463,7 +526,7 @@ define "Visit Results":
   //   Ignored; No QI result
   (T."Visits with 24-hour Periods") visitWithPeriods
     let inInitialPopulationForVisit: "Is in Initial Population"(visitWithPeriods.visit),
-        goodPeriods:                 "24-hour Periods with appropriate Calorie Intake"(
+        goodPeriods:                 "24-hour Periods with appropriate Energy Intake"(
                                        visitWithPeriods.fullyContainedPeriods
                                      )
       // Produce QI results according to the timeline above:

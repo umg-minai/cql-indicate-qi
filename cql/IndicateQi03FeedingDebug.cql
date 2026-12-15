@@ -28,10 +28,9 @@ define "Debug Results":
                     }):
           (1) _
             // In the following, if target is null (which is the case when
-            // dayOfVisit is 0), result is true.  If "Calorie Intake in
-            // Period"(p) is null, result is also null and then the results
-            // property of the accumulator is left unchanged so the period
-            // not counted as "good".
+            // dayOfVisit is 0), result is true.  If "Energy Intake in
+            // Period"(p) is null, result is also null and the period is
+            // counted as "not appropriate".
             let target:          "Qi03"."Calorie Target for 24-hour Period"(
                                    r.previousTarget,
                                    r.previousPeriod,
@@ -39,7 +38,7 @@ define "Debug Results":
                                    r.dayOfVisit
                                  ),
                 insulin:         "Qi03"."Total Insulin Rate in Period"(p),
-                actual:          "Qi03"."Calorie Intake in Period"(p),
+                actual:          "Qi03"."Energy Intake in Period"(p),
                 result:          if target is null then
                                    false
                                  else

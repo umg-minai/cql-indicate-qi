@@ -86,7 +86,10 @@ define "Calorie Intake Measurements":
   // Unit should be cal/d but could be reported as just cal in some
   // cases.  The function "Maybe Rewrite Calorie Unit" unifies both cases
   // to cal/d.
-  [Measurement: EnergyIntakePer24Hours."Energy intake per 24 hours"]
+  [Measurement: EnergyIntakePer24Hours."Energy intake per 24 hours"] m
+    where U.EnsureQuantity('Per day energy intake', m) is not null
+          and m.measurementDatetime is not null // TODO(moringenj): error/warn about this?
+    return all m
 
 define "Renal Replacement Therapy Procedures":
   [ProcedureOccurrence: "RenalReplacementTherapyRRT"."Renal replacement therapy (RRT)"] p
@@ -242,7 +245,9 @@ define function "Calorie Intake in Period"(period Interval<DateTime>):
                                      'Multiple calorie intake measurements in'
                                      + ' 24-hour period; using first measurement')
                          end,
-        // The following are all null if measurement is null.
+        // The following are all null if measurement is null. The
+        // conversions to Quantity and DateTime cannot fail because they
+        // have been checked as part of the retrieve.
         quantity:        convert measurement to Quantity,
         measurementTime: convert measurement to DateTime
       return "Maybe Rewrite Calorie Unit"(quantity, measurementTime)

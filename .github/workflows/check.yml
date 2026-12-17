@@ -13,49 +13,8 @@ jobs:
 
       - uses: actions/checkout@v5
 
-      - uses: actions/setup-java@v5
-        with:
-          distribution:    'temurin'
-          java-version:    '21'
-          server-username: PACKAGES_USERNAME # env variable name for username
-          server-password: PACKAGES_TOKEN    # env variable name for GitHub Personal Access To
-
-      - name: Create dummy Maven project
-        run: |
-          echo '<?xml version="1.0" encoding="UTF-8"?>
-                <project xmlns="http://maven.apache.org/POM/4.0.0"
-                         xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
-                         xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 http://maven.apache.org/xsd/maven-4.0.0.xsd">
-                    <modelVersion>4.0.0</modelVersion>
-
-                    <groupId>de.umg.minai.cql-indicate-qi</groupId>
-                    <artifactId>dummy</artifactId>
-                    <version>1.0.0-SNAPSHOT</version>
-
-                    <repositories>
-                        <repository>
-                            <id>central</id>
-                            <url>https://repo.maven.apache.org/maven2</url>
-                        </repository>
-                        <repository>
-                            <id>github</id>
-                            <url>https://maven.pkg.github.com/umg-minai/cql-on-omop</url>
-                            <snapshots>
-                                <enabled>true</enabled>
-                            </snapshots>
-                        </repository>
-                    </repositories>
-                </project>' \
-          > pom.xml
-
-      - name: Get cql-on-omop with Maven
-        run: |
-          mvn dependency:copy                                                \
-               -Dartifact=de.umg.minai.cqlonomop:cql-on-omop:1.1.11-SNAPSHOT \
-               -DoutputDirectory=.
-        env:
-          PACKAGES_USERNAME: ''
-          PACKAGES_TOKEN:    ${{ secrets.GITHUB_TOKEN }}
+      - name: Get cql-on-omop
+        uses: ./.github/actions/cql-on-omop
 
       - name: Check CQL libraries
         run: |
@@ -81,3 +40,46 @@ jobs:
       - name: Run CQL unit tests
         run: |
           CQL_ON_OMOP_JAR=$(ls cql-on-omop-*.jar) make test
+
+  # The QI libraries have to use the concept sets that the tables of the QI definitions list.
+  # The comparison is a command of the terminology generator, which also writes those tables.
+  definitions:
+    runs-on: ubuntu-latest
+
+    steps:
+      - uses: actions/checkout@v5
+
+      - name: Check out the QI definitions
+        uses: actions/checkout@v5
+        with:
+          repository: umg-minai/indicate-qi-definitions
+          path:       indicate-qi-definitions
+
+      - name: Check out the terminology generator
+        uses: actions/checkout@v5
+        with:
+          repository: umg-minai/indicate-terminology-generator
+          path:       generator
+
+      - name: Get cql-on-omop
+        uses: ./.github/actions/cql-on-omop
+
+      - uses: actions/setup-python@v6
+        with:
+          python-version:        '3.13'
+          cache:                 pip
+          cache-dependency-path: generator/requirements.txt
+
+      - name: Install the terminology generator
+        run: pip install -r generator/requirements.txt
+
+      - name: Compare the concept sets of the QI libraries with the QI definitions
+        working-directory: generator
+        run: |
+          status=0
+          python main.py check-definitions ../indicate-qi-definitions       \
+                 --cql-directory ../cql --jar "$(ls ../cql-on-omop-*.jar)" \
+                 > "${RUNNER_TEMP}/definitions.txt" || status=$?
+          cat "${RUNNER_TEMP}/definitions.txt"
+          { echo '```' ; cat "${RUNNER_TEMP}/definitions.txt" ; echo '```' ; } >> "${GITHUB_STEP_SUMMARY}"
+          exit ${status}

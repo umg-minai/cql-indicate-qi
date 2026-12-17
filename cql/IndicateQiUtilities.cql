@@ -218,7 +218,7 @@ define function CheckDateTimeInterval(label String, occurrence VisitOccurrence):
                         occurrence.visitStartDatetime,
                         occurrence.visitEndDatetime)
 
-define function "CheckDateTimeInterval"(occurrence VisitOccurrence):
+define function CheckDateTimeInterval(occurrence VisitOccurrence):
   CheckDateTimeInterval(
     'visit occurrence with id ' + ToString(occurrence.visitOccurrenceId),
     occurrence)

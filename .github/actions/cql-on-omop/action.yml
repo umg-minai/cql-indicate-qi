@@ -1,0 +1,53 @@
+# Puts the newest cql-on-omop into the working directory, as cql-on-omop-<version>.jar.
+# LATEST is the version that was published last, so no version has to be raised here.
+name: cql-on-omop
+description: Get the newest cql-on-omop jar
+
+runs:
+  using: composite
+  steps:
+    - uses: actions/setup-java@v5
+      with:
+        distribution:    'temurin'
+        java-version:    '21'
+        server-username: PACKAGES_USERNAME # env variable name for username
+        server-password: PACKAGES_TOKEN    # env variable name for GitHub Personal Access To
+
+    - name: Create dummy Maven project
+      shell: bash
+      run: |
+        echo '<?xml version="1.0" encoding="UTF-8"?>
+              <project xmlns="http://maven.apache.org/POM/4.0.0"
+                       xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+                       xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 http://maven.apache.org/xsd/maven-4.0.0.xsd">
+                  <modelVersion>4.0.0</modelVersion>
+
+                  <groupId>de.umg.minai.cql-indicate-qi</groupId>
+                  <artifactId>dummy</artifactId>
+                  <version>1.0.0-SNAPSHOT</version>
+
+                  <repositories>
+                      <repository>
+                          <id>central</id>
+                          <url>https://repo.maven.apache.org/maven2</url>
+                      </repository>
+                      <repository>
+                          <id>github</id>
+                          <url>https://maven.pkg.github.com/umg-minai/cql-on-omop</url>
+                          <snapshots>
+                              <enabled>true</enabled>
+                          </snapshots>
+                      </repository>
+                  </repositories>
+              </project>' \
+        > pom.xml
+
+    - name: Get cql-on-omop with Maven
+      shell: bash
+      run: |
+        mvn dependency:copy                                       \
+             -Dartifact=de.umg.minai.cqlonomop:cql-on-omop:LATEST \
+             -DoutputDirectory=.
+      env:
+        PACKAGES_USERNAME: ''
+        PACKAGES_TOKEN:    ${{ github.token }}

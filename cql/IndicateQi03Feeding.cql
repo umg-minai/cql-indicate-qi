@@ -22,7 +22,7 @@ include TimePeriods      called T
 include LocalTimeGermany called L
 
 include EnergyRequirementPer24Hours
-include ContraindicationToEnteralFeeding
+include ContraindicationToFeeding
 include EnergyIntakePer24Hours
 include CarbonDioxideProductionVCO2
 include RenalReplacementTherapyRRT
@@ -63,8 +63,8 @@ define "Energy Requirement Observations":
     return all o
     sort by observationDatetime desc
 
-define "Contraindication to Enteral Feeding Observations":
-  [Observation: ContraindicationToEnteralFeeding."Contraindication to enteral feeding"]
+define "Contraindication to Feeding Observations":
+  [Observation: ContraindicationToFeeding."Contraindication to feeding"]
 
 define "CO2 Production Rate Measurements":
   [Measurement: CarbonDioxideProductionVCO2."Carbon dioxide production (VCO2)"] m
@@ -466,7 +466,7 @@ define "Visit Results":
       // * Skip (no QI result) any period which contains a contraindication
       //   observation
       return all (Skip(visitWithPeriods.fullyContainedPeriods, 1)) period
-                   where not Exists("Contraindication to Enteral Feeding Observations" o
+                   where not Exists("Contraindication to Feeding Observations" o
                                       where o in period
                                       return all o)
                    return all E."Period Result"(

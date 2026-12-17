@@ -2,7 +2,7 @@
 // generated.yaml says by which tool version and from which data dictionary commit.
 //
 // Concept set(s)
-// * Consultation with patient, version 1.2.0 (3 direct entries) [modified 2026-11-14]
+// * Consultation with patient, version 1.3.0 (4 direct entries) [modified 2026-12-17]
 
 // Do not edit
 

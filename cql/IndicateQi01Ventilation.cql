@@ -208,11 +208,14 @@ define function "PaO2/FiO2 LOCF"(targetTime DateTime):
 
 define function "Plateau Pressure Measurement LOCF"(targetTime DateTime):
   First("Plateau Pressure Measurements" m
-          where "Same or Before with Minute Precision"(
-                  convert m to DateTime,
-                  targetTime
-                )
-          return all m)
+          let measurementTime: convert m to DateTime
+            where     "Same or Before with Minute Precision"(
+                        targetTime - 2 hours, measurementTime
+                      )
+                  and "Same or Before with Minute Precision"(
+                        measurementTime, targetTime
+                      )
+            return all m)
 
 define "Usable Tidal Volume Measurements":
   // Select Tidal Volume measurements according to the "Tidal volume (Vt)"
@@ -228,8 +231,14 @@ define "Usable Tidal Volume Measurements":
 
 define function "Tidal Volume LOCF"(targetTime DateTime):
   First(("Usable Tidal Volume Measurements") m
-          where m same hour or before targetTime
-          return all m)
+          let measurementTime: convert m to DateTime
+            where     "Same or Before with Minute Precision"(
+                        targetTime - 2 hours, measurementTime
+                      )
+                  and "Same or Before with Minute Precision"(
+                        measurementTime, targetTime
+                      )
+            return all m)
 
 // PaO2 unit mm[Hg], FiO2 unit either '1' or '%'.  This function produces mm[Hg].
 define function "Ensure PaO2/FiO2"(peepTime DateTime):

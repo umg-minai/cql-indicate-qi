@@ -288,16 +288,16 @@ define function "Initial Calorie Target via BMI"(targetTime DateTime):
                     and bodyMassIndex <= 50 'kg/m2' then
                  14 'kcal/d/kg' * U.EnsureQuantityWithUnit('Body weight', bodyWeight, 'kg')
                when bodyHeight is not null then
+                 // The most recent documented ideal body weight or, if there
+                 // is none, the one computed from the body height using the
+                 // Devine formula, as in IndicateQi01Ventilation.
                  (1) __
-                   let bodyHeightQuantity: U.EnsureQuantity('Body height', bodyHeight)
-                     return if bodyHeightQuantity is null then
+                   let idealBodyWeight: E."Ideal Body Weight Measured or Computed Before"(targetTime)
+                     return if idealBodyWeight is null then
                               null
                             else
                               24 'kcal/d/kg'
-                              * E."Ideal Body Weight for Height"(
-                                  bodyHeightQuantity,
-                                  Patient.genderConcept
-                                )
+                              * U.EnsureQuantityWithUnit('Ideal body weight', idealBodyWeight, 'kg')
                else
                  null
              end
@@ -313,9 +313,10 @@ define function "Initial Calorie Target via BMI"(targetTime DateTime):
 // * Via the CO2 production rate in which case, again, the newest such
 //   observation before the indicate time should be used
 //
-// * Via the body mass index (BMI) which can use a documented body mass index
-//   or a computed ideal body weight (IBW) for deriving the energy requirement.
-//   The BMI or IBW are derived from time-dependent observations.
+// * Via the body mass index (BMI) which can use the actual body weight or the
+//   ideal body weight (IBW), documented or else computed from the body height,
+//   for deriving the energy requirement.
+//   The BMI and IBW are derived from time-dependent observations.
 define function "Initial Calorie Target"(previousDay Interval<DateTime>):
   (1) _
     // TODO(moringenj): what temporal interval should we consider for the energy requirement?
